@@ -142,3 +142,75 @@ You deploy **two independent Vercel projects** from this single Git repository:
 ### 3. Verify Deployment
 - Visit `https://yourdomain.com/` and `https://yourdomain.com/about` (`main-app`).
 - Visit `https://yourdomain.com/blog` and `https://yourdomain.com/blog/posts` (`blog-app` proxied cleanly under the same domain).
+
+---
+
+## Deploying to AWS (Monorepo)
+
+You can deploy this monorepo on AWS either with **AWS Amplify Hosting** (managed, similar to Vercel) or with **EC2 / ECS Fargate + ALB / CloudFront** (recommended when you want a dedicated reverse proxy without an extra hop through `main-app`).
+
+### Option A: AWS Amplify Hosting (Two Amplify Apps from One Repo)
+
+1. **Deploy `blog-app` first:**
+   - In AWS Amplify Console, connect your GitHub repository and enable monorepo support (**App root:** `apps/blog-app`).
+   - Ensure `pnpm` is installed in `preBuild` (`corepack enable`), install dependencies from the workspace root (`pnpm install --frozen-lockfile`), and build `blog-app`:
+     ```yaml
+     version: 1
+     applications:
+       - appRoot: apps/blog-app
+         frontend:
+           phases:
+             preBuild:
+               commands:
+                 - corepack enable
+                 - pnpm install --frozen-lockfile
+             build:
+               commands:
+                 - pnpm --filter blog-app build
+           artifacts:
+             baseDirectory: .next
+             files:
+               - "**/*"
+           cache:
+             paths:
+               - ../../node_modules/**/*
+               - .next/cache/**/*
+     ```
+   - Copy the deployed `blog-app` URL (e.g., `https://main.<blog-app-id>.amplifyapp.com`).
+2. **Deploy `main-app`:**
+   - Connect the same GitHub repository as a second Amplify app with **App root:** `apps/main-app`.
+   - Add environment variable `BLOG_DOMAIN=https://main.<blog-app-id>.amplifyapp.com` (no trailing slash) in Amplify **Environment variables** before building.
+   - Use the same monorepo build spec (`pnpm --filter main-app build`), then attach your custom domain to `main-app`.
+   - *(Note: If you add Server Actions to `blog-app`, set `experimental.serverActions.allowedOrigins` in `apps/blog-app/next.config.ts` to your primary domain.)*
+
+### Option B: EC2 / ECS Fargate behind ALB or CloudFront (Direct Path Routing)
+
+Running an **Application Load Balancer (ALB)** or **Amazon CloudFront** in front of both apps lets AWS route `/blog*` directly to `blog-app` without hopping through `main-app`:
+
+1. **Build & Run Each Zone from the Monorepo Root:**
+   - Install dependencies once at the repo root:
+     ```bash
+     corepack enable
+     pnpm install --frozen-lockfile
+     ```
+   - Build and run each service/container independently:
+     - **`main-app` (port `3000`):**
+       ```bash
+       pnpm --filter main-app build
+       pnpm --filter main-app start
+       ```
+     - **`blog-app` (port `3001`):**
+       ```bash
+       pnpm --filter blog-app build
+       pnpm --filter blog-app start
+       ```
+2. **Configure Path-Based Routing (ALB Listener Rules or CloudFront Behaviors):**
+   - `/blog` → forward to `blog-app` target group (port `3001`)
+   - `/blog/*` → forward to `blog-app` target group (port `3001`)
+   - `/blog-static/*` → forward to `blog-app` target group (port `3001`)
+   - Default (`/*`) → forward to `main-app` target group (port `3000`)
+   *(If you prefer routing `/blog*` through `main-app` instead of ALB path rules, set `BLOG_DOMAIN` to `blog-app`'s internal/ALB URL at build time for `main-app`.)*
+3. **Domain, HTTPS & Health Checks:**
+   - Attach your ACM SSL certificate and custom domain (`yourdomain.com`) to the ALB HTTPS listener or CloudFront distribution.
+   - Set health check paths to `/` for `main-app` and `/blog` for `blog-app`.
+   - If using Server Actions in `blog-app`, configure `experimental.serverActions.allowedOrigins` in `apps/blog-app/next.config.ts` with `["yourdomain.com"]`.
