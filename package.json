@@ -1,0 +1,10 @@
+{
+  "name": "micro-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter main-app --filter blog-app dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --parallel --filter main-app --filter blog-app start",
+    "lint": "pnpm -r lint"
+  }
+}

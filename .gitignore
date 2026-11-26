@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js / build outputs
+.next/
+out/
+build/
+dist/
+
+# env & local
+.env*
+.DS_Store
+*.pem
+*.tsbuildinfo
+.pnpm-debug.log*
+
+# vercel
+.vercel
