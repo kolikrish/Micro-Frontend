@@ -1,21 +1,81 @@
 import Link from "next/link";
 
+const posts = [
+  {
+    tag: "Accounts payable",
+    date: "November 26, 2026",
+    title: "The Ultimate Guide to Budgeting in 2026",
+    excerpt:
+      "Build a realistic budget, track expenses clearly, and prepare your team for the year ahead.",
+  },
+  {
+    tag: "Business growth",
+    date: "November 18, 2026",
+    title: "Cash Flow Forecasting for Growing Teams",
+    excerpt:
+      "Simple weekly habits that keep runway predictable and spending transparent.",
+  },
+  {
+    tag: "Accounts payable",
+    date: "November 10, 2026",
+    title: "How to Prepare for an Accounts Payable Audit",
+    excerpt:
+      "Organize approvals, invoices, and documentation before audit season arrives.",
+  },
+];
+
 export default function Posts() {
   return (
-    <main className="flex-1 bg-gradient-to-br from-amber-50 via-white to-orange-50 px-6 py-16 sm:px-10">
-      <section className="mx-auto max-w-4xl">
-        <Link href="/" className="text-sm font-semibold text-orange-700 transition hover:text-orange-900">← Back to blog</Link>
-        <div className="relative mt-8 overflow-hidden rounded-3xl border border-orange-100 bg-white/85 p-8 shadow-xl shadow-orange-950/5 sm:p-12">
-          <div aria-hidden="true" className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-orange-100/70 blur-2xl" />
-          <div className="relative">
-          <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-orange-600"><span className="h-2 w-2 rounded-full bg-orange-500" />Browse the collection</span>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">All Blog Posts</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-600">These posts belong to Blog App. New stories and ideas will show up here.</p>
-          <div className="mt-8 h-px bg-orange-100" />
-          <p className="mt-6 text-sm text-slate-500">A little space for something worth reading.</p>
+    <main className="flex-1 bg-white px-6 py-10 sm:px-10 sm:py-14">
+      <div className="mx-auto max-w-5xl font-light">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="inline-block rounded-full bg-[#d6f59e] px-3 py-1 text-xs font-light text-[#14332a]">
+              Blog zone
+            </span>
+            <h1 className="mt-3 text-3xl font-light tracking-tight text-neutral-900 sm:text-4xl">
+              All Blog Posts
+            </h1>
           </div>
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2 text-xs font-light text-neutral-800 transition hover:bg-neutral-50"
+          >
+            ← Back to blog
+          </Link>
         </div>
-      </section>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {posts.map((post) => (
+            <article
+              key={post.title}
+              className="flex flex-col justify-between rounded-2xl bg-[#f4f5f4] p-6"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-[#d6f59e] px-2.5 py-0.5 text-[11px] font-light text-[#14332a]">
+                  {post.tag}
+                </span>
+                <p className="mt-3 text-xs font-light text-neutral-400">
+                  {post.date}
+                </p>
+                <h2 className="mt-2 text-lg font-light text-neutral-900">
+                  {post.title}
+                </h2>
+                <p className="mt-3 text-xs font-light leading-6 text-neutral-600">
+                  {post.excerpt}
+                </p>
+              </div>
+              <Link
+                href="/"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-light text-[#0f3d39] hover:underline"
+              >
+                Read article <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
     </main>
   );
 }
