@@ -1,10 +1,16 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const blogDomain = process.env.BLOG_DOMAIN ?? "http://localhost:3001";
+const scribadooDomain =
+  process.env.SCRIBADOO_DOMAIN ?? "http://localhost:3001";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@repo/ui"],
+  transpilePackages: ["@repo/ui", "@repo/supabase"],
+  experimental: {
+    agentFeedback: true,
+  },
+  cacheComponents: true,
+  partialPrefetching: true,
   turbopack: {
     root: path.join(__dirname, "../.."),
     rules: {
@@ -17,16 +23,48 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/blog",
-        destination: `${blogDomain}/blog`,
+        source: "/dashboard",
+        destination: `${scribadooDomain}/dashboard`,
       },
       {
-        source: "/blog/:path+",
-        destination: `${blogDomain}/blog/:path+`,
+        source: "/dashboard/:path+",
+        destination: `${scribadooDomain}/dashboard/:path+`,
       },
       {
-        source: "/blog-static/:path+",
-        destination: `${blogDomain}/blog-static/:path+`,
+        source: "/batches",
+        destination: `${scribadooDomain}/batches`,
+      },
+      {
+        source: "/batches/:path+",
+        destination: `${scribadooDomain}/batches/:path+`,
+      },
+      {
+        source: "/attendance",
+        destination: `${scribadooDomain}/attendance`,
+      },
+      {
+        source: "/attendance/:path+",
+        destination: `${scribadooDomain}/attendance/:path+`,
+      },
+      {
+        source: "/students",
+        destination: `${scribadooDomain}/students`,
+      },
+      {
+        source: "/students/:path+",
+        destination: `${scribadooDomain}/students/:path+`,
+      },
+      {
+        source: "/fees",
+        destination: `${scribadooDomain}/fees`,
+      },
+      {
+        source: "/fees/:path+",
+        destination: `${scribadooDomain}/fees/:path+`,
+      },
+      {
+        source: "/scribadoo-static/:path+",
+        destination: `${scribadooDomain}/scribadoo-static/:path+`,
       },
     ];
   },

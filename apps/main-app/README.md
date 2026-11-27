@@ -1,32 +1,30 @@
 # Main App (`main-app`)
 
-The host Next.js application in the Multi-Zones monorepo. It serves the root routes directly and proxies `/blog` and `/blog-static` requests to `blog-app`.
+The public, marketing, authentication, and reverse-proxy gateway zone for **Scribadoo** (running on port `3000`).
 
-## Routes
+## Owned Routes
 
-- `/` — Home page (`app/page.tsx`)
-- `/about` — About page (`app/about/page.tsx`)
-- `/blog`, `/blog/:path+`, `/blog-static/:path+` — Proxied to `blog-app` via `rewrites()` in [next.config.ts](./next.config.ts)
+- `/` — Scribadoo landing page (`app/page.tsx`)
+- `/login` — Email/password & Google OAuth sign-in (`app/login/page.tsx`)
+- `/auth/callback` — Supabase OAuth callback (`app/auth/callback/route.ts`)
+- `/privacy`, `/terms` — Legal pages
+- Rewrites for `/dashboard*`, `/batches*`, `/attendance*`, `/students*`, `/fees*`, and `/scribadoo-static/*` → `apps/scribadoo` (`SCRIBADOO_DOMAIN`)
 
 ## Commands
 
-Run from the **repository root** (`d:\micro-frontend`) or inside `apps/main-app`:
+Run from the **repository root** (`d:\micro-frontend`):
 
 ```bash
-# Development (port 3000)
 pnpm --filter main-app dev
-
-# Production build & start
 pnpm --filter main-app build
 pnpm --filter main-app start
-
-# Lint & typecheck
 pnpm --filter main-app lint
 pnpm --filter main-app exec tsc --noEmit
 ```
 
-*(To start both zones together, run `pnpm dev` from the repository root. See the root [README.md](../../README.md) and [ARCH.md](../../ARCH.md).)*
-
 ## Environment Variables
 
-- `BLOG_DOMAIN` *(optional, defaults to `http://localhost:3001`)* — Base URL of the `blog-app` deployment without a trailing slash.
+Copy `.env.example` to `.env.local` and set:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SCRIBADOO_DOMAIN` (optional locally, defaults to `http://localhost:3001`)
