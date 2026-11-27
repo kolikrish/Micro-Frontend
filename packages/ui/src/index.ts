@@ -1,2 +1,10 @@
-export { Navbar } from "./components/Navbar";
-export { Button } from "./components/Button";
+export { ThemeProvider } from "./theme-provider";
+export { ThemeToggle } from "./theme-toggle";
+export { SiteFooter } from "./site-footer";
+export { LoadingSpinner, PageLoadingFallback } from "./loading-spinner";
+export { StatusBadge } from "./status-badge";
+export type { StatusType } from "./status-badge";
+export { SearchBar } from "./search-bar";
+export { StudentAvatar, getInitials } from "./student-avatar";
+export { ViewModeToggle } from "./view-mode-toggle";
+export { BatchFilterDropdown } from "./batch-filter-dropdown";
