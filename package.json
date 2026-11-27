@@ -2,9 +2,9 @@
   "name": "micro-frontend",
   "private": true,
   "scripts": {
-    "dev": "pnpm --parallel --filter main-app --filter blog-app dev",
+    "dev": "pnpm --parallel --filter main-app --filter scribadoo dev",
     "build": "pnpm -r build",
-    "start": "pnpm --parallel --filter main-app --filter blog-app start",
+    "start": "pnpm --parallel --filter main-app --filter scribadoo start",
     "lint": "pnpm -r lint"
   }
 }
