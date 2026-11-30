@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
-import type { TodayBatchSchedule } from "@/types/dashboard";
+import type { TodayBatchSchedule } from "@repo/local-db";
 import { formatTime12 } from "@/lib/utils";
 
 interface TodayTimelineProps {

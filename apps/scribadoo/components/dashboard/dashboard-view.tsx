@@ -2,14 +2,14 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
-  ExecutiveDashboardData,
-  OverdueStudentItem,
-} from "@/types/dashboard";
-import { StudentFeeEntry, PaymentMethod } from "@/types/fees";
-import { useUser } from "@repo/supabase";
-import { markBatchAllPresentToday } from "@/app/actions/dashboard";
+  useUser,
+  markBatchAllPresentToday,
+  type ExecutiveDashboardData,
+  type OverdueStudentItem,
+  type StudentFeeEntry,
+  type PaymentMethod,
+} from "@repo/local-db";
 
 import { DashboardHeader } from "./dashboard-header";
 import { TodayTimeline } from "./today-timeline";
@@ -30,7 +30,6 @@ interface DashboardViewProps {
 }
 
 export function DashboardView({ initialData }: DashboardViewProps) {
-  const router = useRouter();
   const { profile, user } = useUser();
   const fullName = profile?.fullName || user?.email?.split("@")[0] || "Teacher";
 
@@ -80,10 +79,7 @@ export function DashboardView({ initialData }: DashboardViewProps) {
   }, [todayBatches]);
 
   const handleMarkAllPresent = async (batchId: string) => {
-    const res = await markBatchAllPresentToday(batchId);
-    if (!res.error) {
-      router.refresh();
-    }
+    await markBatchAllPresentToday(batchId);
   };
 
   const handleOpenPayment = (student: OverdueStudentItem) => {
@@ -128,7 +124,6 @@ export function DashboardView({ initialData }: DashboardViewProps) {
       month,
       teacherName: fullName,
     });
-    router.refresh();
   };
 
   return (

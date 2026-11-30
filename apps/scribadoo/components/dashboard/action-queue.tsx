@@ -7,7 +7,7 @@ import type {
   TodayBatchSchedule,
   AttendanceRiskStudent,
   OverdueSummaryAlert,
-} from "@/types/dashboard";
+} from "@repo/local-db";
 
 interface ActionQueueProps {
   unrecordedBatches: TodayBatchSchedule[];

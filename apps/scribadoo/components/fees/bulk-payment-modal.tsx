@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { StudentFeeEntry, PaymentMethod } from "@/types/fees";
-import { recordBulkPayments } from "@/app/actions/fees";
+import {
+  recordBulkPayments,
+  type StudentFeeEntry,
+  type PaymentMethod,
+} from "@repo/local-db";
 import { Check, X, CreditCard, Banknote, Landmark, HelpCircle } from "lucide-react";
 import { useModalClose } from "@/hooks/use-modal-close";
 

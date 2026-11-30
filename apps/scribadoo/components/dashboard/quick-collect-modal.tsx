@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { X, Search, ArrowRight } from "lucide-react";
-import type { OverdueStudentItem } from "@/types/dashboard";
+import type { OverdueStudentItem } from "@repo/local-db";
 import { StudentAvatar } from "@repo/ui";
 import { useModalClose } from "@/hooks/use-modal-close";
 

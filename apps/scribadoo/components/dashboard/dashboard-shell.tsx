@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@repo/supabase";
+import { useUser } from "@repo/local-db";
 import { useDashboard } from "@/context/dashboard-context";
 import { ThemeToggle } from "@repo/ui";
 import {

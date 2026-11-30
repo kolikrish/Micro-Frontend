@@ -6,7 +6,7 @@ import { BatchItem, BatchModal } from "./batch-modal";
 import { useDashboard } from "@/context/dashboard-context";
 import { formatTime12 } from "@/lib/utils";
 import { Plus, BookOpen, MoreVertical, Trash2, Edit, ArrowRight } from "lucide-react";
-import { deleteBatch } from "@/app/actions/batches";
+import { deleteBatch } from "@repo/local-db";
 
 interface BatchesViewProps {
   initialBatches?: BatchItem[];

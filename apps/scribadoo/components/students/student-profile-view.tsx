@@ -5,14 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { StudentItem, StudentModal } from "./student-modal";
 import {
-  BatchItem,
-  StudentAttendanceSummary,
-  StudentFeeHistory,
-  PaymentMethod,
-} from "@/types/dashboard";
-import { toggleArchiveStudent, deleteStudent } from "@/app/actions/students";
+  useUser,
+  toggleArchiveStudent,
+  deleteStudent,
+  type BatchItem,
+  type StudentAttendanceSummary,
+  type StudentFeeHistory,
+  type PaymentMethod,
+} from "@repo/local-db";
 import { useDashboard } from "@/context/dashboard-context";
-import { useUser } from "@repo/supabase";
 import { ReceiptModal } from "@/components/fees/receipt-modal";
 import { StudentAvatar, StatusBadge } from "@repo/ui";
 import {
@@ -113,7 +114,6 @@ export function StudentProfileView({
       const res = await toggleArchiveStudent(student.id, !student.is_archived);
       if (res.success) {
         await refreshData();
-        router.refresh();
       }
     } finally {
       setIsArchiving(false);

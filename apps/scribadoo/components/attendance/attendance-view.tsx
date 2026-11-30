@@ -2,8 +2,12 @@
 
 import React, { useState, useEffect, useMemo, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { BatchItem, AttendanceStatus, BatchAttendanceEntry } from "@/types/dashboard";
-import { saveBatchAttendance } from "@/app/actions/attendance";
+import {
+  saveBatchAttendance,
+  type BatchItem,
+  type AttendanceStatus,
+  type BatchAttendanceEntry,
+} from "@repo/local-db";
 import {
   ViewModeToggle,
   SearchBar,
@@ -188,7 +192,6 @@ export function AttendanceView({
         setSaveSuccess(true);
         setHasUnsavedChanges(false);
         setOriginalEntries(entries);
-        router.refresh();
         setTimeout(() => setSaveSuccess(false), 3500);
       } else if (res.error) {
         alert(res.error);

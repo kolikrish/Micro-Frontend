@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PaymentMethod } from "@/types/fees";
+import type { PaymentMethod } from "@repo/local-db";
 import { Check, Copy, MessageCircle, X } from "lucide-react";
 import { useModalClose } from "@/hooks/use-modal-close";
 

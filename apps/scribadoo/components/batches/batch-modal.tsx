@@ -2,10 +2,15 @@
 
 import { useState, useCallback, FormEvent } from "react";
 import { X } from "lucide-react";
-import { BatchPayload, createBatch, updateBatch, deleteBatch } from "@/app/actions/batches";
+import {
+  createBatch,
+  updateBatch,
+  deleteBatch,
+  type BatchItem,
+  type BatchPayload,
+} from "@repo/local-db";
 import { useDashboard } from "@/context/dashboard-context";
 import { useModalClose } from "@/hooks/use-modal-close";
-import type { BatchItem } from "@/types/dashboard";
 
 export type { BatchItem };
 

@@ -15,7 +15,7 @@ import {
   Tooltip,
   Cell,
 } from "recharts";
-import type { AttendanceDayPoint } from "@/types/dashboard";
+import type { AttendanceDayPoint } from "@repo/local-db";
 
 interface AttendanceAnalyticsCardProps {
   points: AttendanceDayPoint[];

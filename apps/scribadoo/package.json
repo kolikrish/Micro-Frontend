@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@repo/supabase": "workspace:*",
+    "@repo/local-db": "workspace:*",
     "@repo/ui": "workspace:*",
     "lucide-react": "^1.77.0",
     "next": "16.4.6",

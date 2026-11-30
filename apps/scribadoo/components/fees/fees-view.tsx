@@ -2,11 +2,15 @@
 
 import React, { useState, useMemo, useCallback, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { StudentFeeEntry, MonthlyFeeSummary, PaymentMethod } from "@/types/fees";
+import {
+  useUser,
+  type StudentFeeEntry,
+  type MonthlyFeeSummary,
+  type PaymentMethod,
+} from "@repo/local-db";
 import { RecordPaymentModal } from "./record-payment-modal";
 import { BulkPaymentModal } from "./bulk-payment-modal";
 import { ReceiptModal } from "./receipt-modal";
-import { useUser } from "@repo/supabase";
 import {
   ViewModeToggle,
   SearchBar,
@@ -246,7 +250,6 @@ export function FeesView({
       month,
       teacherName,
     });
-    router.refresh();
   };
 
   const handleBulkPaymentSuccess = (count: number, total: number) => {
@@ -255,7 +258,6 @@ export function FeesView({
     setTimeout(() => {
       setBulkSuccessBanner(null);
     }, 6000);
-    router.refresh();
   };
 
   const renderFeeCard = useCallback(

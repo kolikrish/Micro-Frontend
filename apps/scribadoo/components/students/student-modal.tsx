@@ -3,15 +3,16 @@
 import { useState, useCallback, FormEvent } from "react";
 import { X } from "lucide-react";
 import {
-  BatchEnrollmentInput,
-  StudentPayload,
   createStudent,
   updateStudent,
   deleteStudent,
-} from "@/app/actions/students";
+  type BatchEnrollmentInput,
+  type StudentPayload,
+  type BatchItem,
+  type StudentItem,
+} from "@repo/local-db";
 import { useDashboard } from "@/context/dashboard-context";
 import { useModalClose } from "@/hooks/use-modal-close";
-import type { BatchItem, StudentItem } from "@/types/dashboard";
 
 export type { StudentItem };
 

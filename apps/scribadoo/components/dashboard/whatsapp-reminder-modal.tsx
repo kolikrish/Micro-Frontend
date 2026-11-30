@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { OverdueStudentItem } from "@/types/dashboard";
+import type { OverdueStudentItem } from "@repo/local-db";
 import { Copy, Check, X, Send } from "lucide-react";
 import { useModalClose } from "@/hooks/use-modal-close";
 

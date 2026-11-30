@@ -1,118 +1,128 @@
-import { notFound, redirect } from "next/navigation";
-import { getSupabaseConfig } from "@repo/supabase";
-import { createClient } from "@repo/supabase/server";
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import {
+  getStudentAttendanceHistory,
+  getStudentById,
+  getStudentFeeHistory,
+  getTeacherBatches,
+  useDataVersion,
+  useUser,
+  type BatchItem,
+  type StudentAttendanceSummary,
+  type StudentFeeHistory,
+  type StudentItem,
+} from "@repo/local-db";
+import { LoadingSpinner, PageLoadingFallback } from "@repo/ui";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { StudentProfileView } from "@/components/students/student-profile-view";
-import { getStudentAttendanceHistory } from "@/app/actions/attendance";
-import { getStudentFeeHistory } from "@/app/actions/fees";
-import { BatchItem, StudentItem } from "@/types/dashboard";
 
-export const instant = false;
+function StudentDetailContent() {
+  const params = useParams<{ id: string }>();
+  const studentId = params?.id || "";
 
-interface StudentDetailPageProps {
-  params: Promise<{
-    id: string;
-  }>;
-}
+  const { user, isLoading: authLoading } = useUser();
+  const dataVersion = useDataVersion();
 
-export default async function StudentDetailPage({
-  params,
-}: StudentDetailPageProps) {
-  if (!getSupabaseConfig().isConfigured) {
-    redirect("/login");
+  const [student, setStudent] = useState<StudentItem | null>(null);
+  const [batches, setBatches] = useState<BatchItem[]>([]);
+  const [attendanceSummary, setAttendanceSummary] =
+    useState<StudentAttendanceSummary | null>(null);
+  const [feeHistory, setFeeHistory] = useState<StudentFeeHistory>({
+    records: [],
+    transactions: [],
+    totalLifetimePaid: 0,
+    totalPendingDues: 0,
+  });
+  const [isLoading, setIsLoading] = useState(true);
+  const [notFoundState, setNotFoundState] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      window.location.assign("/login");
+    }
+  }, [authLoading, user]);
+
+  useEffect(() => {
+    if (authLoading || !user || !studentId) return;
+    let cancelled = false;
+
+    async function load() {
+      const [foundStudent, loadedBatches, attendanceRes, feeRes] =
+        await Promise.all([
+          getStudentById(studentId),
+          getTeacherBatches(),
+          getStudentAttendanceHistory(studentId),
+          getStudentFeeHistory(studentId),
+        ]);
+
+      if (cancelled) return;
+
+      if (!foundStudent) {
+        setNotFoundState(true);
+        setIsLoading(false);
+        return;
+      }
+
+      setNotFoundState(false);
+      setStudent(foundStudent);
+      setBatches(
+        [...loadedBatches].sort((a, b) => a.name.localeCompare(b.name))
+      );
+      setAttendanceSummary(attendanceRes.summary || null);
+      setFeeHistory(feeRes);
+      setIsLoading(false);
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user, studentId, dataVersion]);
+
+  if (authLoading || !user) {
+    return <PageLoadingFallback />;
   }
-
-  const { id } = await params;
-
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  const { data: s, error } = await supabase
-    .from("students")
-    .select(`
-      id,
-      full_name,
-      grade,
-      parent_name,
-      parent_phone,
-      joined_date,
-      notes,
-      is_archived,
-      batch_students (
-        batch_id,
-        custom_fee,
-        batches (
-          id,
-          name,
-          default_monthly_fee
-        )
-      )
-    `)
-    .eq("id", id)
-    .eq("teacher_id", user.id)
-    .single();
-
-  if (error || !s) {
-    notFound();
-  }
-
-  const { data: batchesData } = await supabase
-    .from("batches")
-    .select("*")
-    .order("name", { ascending: true });
-
-  const batches: BatchItem[] = (batchesData || []).map((b) => ({
-    id: b.id,
-    name: b.name,
-    subject: b.subject,
-    days: b.days,
-    start_time: b.start_time,
-    end_time: b.end_time,
-    default_monthly_fee: Number(b.default_monthly_fee),
-  }));
-
-  const student: StudentItem = {
-    id: s.id,
-    full_name: s.full_name,
-    grade: s.grade,
-    parent_name: s.parent_name,
-    parent_phone: s.parent_phone,
-    joined_date: s.joined_date,
-    notes: s.notes,
-    is_archived: s.is_archived,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    enrollments: (s.batch_students || []).map((bs: any) => ({
-      batch_id: bs.batch_id,
-      custom_fee: bs.custom_fee !== null ? Number(bs.custom_fee) : null,
-      batch: bs.batches
-        ? {
-            id: bs.batches.id,
-            name: bs.batches.name,
-            default_monthly_fee: Number(bs.batches.default_monthly_fee),
-          }
-        : undefined,
-    })),
-  };
-
-  const attendanceRes = await getStudentAttendanceHistory(id);
-  const initialAttendanceSummary = attendanceRes?.summary || null;
-
-  const feeHistoryRes = await getStudentFeeHistory(id);
 
   return (
     <DashboardShell>
-      <StudentProfileView
-        student={student}
-        batches={batches}
-        initialAttendanceSummary={initialAttendanceSummary}
-        initialFeeHistory={feeHistoryRes}
-      />
+      {isLoading ? (
+        <div className="flex min-h-[50vh] items-center justify-center">
+          <LoadingSpinner size={28} />
+        </div>
+      ) : notFoundState || !student ? (
+        <div className="mx-auto max-w-md py-16 text-center">
+          <h1 className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED]">
+            Student not found
+          </h1>
+          <p className="mt-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            This student record may have been deleted from your local workspace.
+          </p>
+          <Link
+            href="/students"
+            className="mt-5 inline-flex h-9 items-center rounded-xl bg-[#18181B] dark:bg-[#EDEDED] px-4 text-xs font-semibold text-white dark:text-[#121212]"
+          >
+            Back to students
+          </Link>
+        </div>
+      ) : (
+        <StudentProfileView
+          student={student}
+          batches={batches}
+          initialAttendanceSummary={attendanceSummary}
+          initialFeeHistory={feeHistory}
+        />
+      )}
     </DashboardShell>
+  );
+}
+
+export default function StudentDetailPage() {
+  return (
+    <Suspense fallback={<PageLoadingFallback />}>
+      <StudentDetailContent />
+    </Suspense>
   );
 }

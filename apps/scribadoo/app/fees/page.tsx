@@ -1,17 +1,19 @@
-import { getSupabaseConfig } from "@repo/supabase";
-import { createClient } from "@repo/supabase/server";
-import { redirect } from "next/navigation";
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  getMonthlyFees,
+  getTeacherBatches,
+  useDataVersion,
+  useUser,
+  type BatchItem,
+  type MonthlyFeeSummary,
+  type StudentFeeEntry,
+} from "@repo/local-db";
+import { LoadingSpinner, PageLoadingFallback } from "@repo/ui";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { FeesView } from "@/components/fees/fees-view";
-import { getMonthlyFees } from "@/app/actions/fees";
-
-export const instant = false;
-
-interface FeesPageProps {
-  searchParams: Promise<{
-    month?: string;
-  }>;
-}
 
 function getCurrentMonthString() {
   const d = new Date();
@@ -20,46 +22,85 @@ function getCurrentMonthString() {
   return `${year}-${month}`;
 }
 
-export default async function FeesPage({ searchParams }: FeesPageProps) {
-  if (!getSupabaseConfig().isConfigured) {
-    redirect("/login");
+function FeesContent() {
+  const searchParams = useSearchParams();
+  const selectedMonth = searchParams.get("month") || getCurrentMonthString();
+
+  const { user, isLoading: authLoading } = useUser();
+  const dataVersion = useDataVersion();
+
+  const [entries, setEntries] = useState<StudentFeeEntry[]>([]);
+  const [summary, setSummary] = useState<MonthlyFeeSummary>({
+    month: selectedMonth,
+    totalBilled: 0,
+    totalCollected: 0,
+    totalPending: 0,
+    totalStudents: 0,
+    paidCount: 0,
+    pendingCount: 0,
+    partiallyPaidCount: 0,
+  });
+  const [batches, setBatches] = useState<BatchItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      window.location.assign("/login");
+    }
+  }, [authLoading, user]);
+
+  useEffect(() => {
+    if (authLoading || !user) return;
+    let cancelled = false;
+
+    async function load() {
+      const [feeData, loadedBatches] = await Promise.all([
+        getMonthlyFees(selectedMonth),
+        getTeacherBatches(),
+      ]);
+
+      if (cancelled) return;
+      setEntries(feeData.entries || []);
+      setSummary(feeData.summary);
+      setBatches(
+        [...loadedBatches].sort((a, b) => a.name.localeCompare(b.name))
+      );
+      setIsLoading(false);
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user, selectedMonth, dataVersion]);
+
+  if (authLoading || !user) {
+    return <PageLoadingFallback />;
   }
-
-  const params = await searchParams;
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  const selectedMonth = params?.month || getCurrentMonthString();
-
-  const [feeData, batchesRes] = await Promise.all([
-    getMonthlyFees(selectedMonth),
-    supabase
-      .from("batches")
-      .select("id, name, subject, default_monthly_fee")
-      .order("name", { ascending: true }),
-  ]);
-
-  const batches = (batchesRes.data || []).map((b) => ({
-    id: b.id,
-    name: b.name,
-    subject: b.subject,
-    default_monthly_fee: Number(b.default_monthly_fee),
-  }));
 
   return (
     <DashboardShell>
-      <FeesView
-        initialMonth={selectedMonth}
-        initialEntries={feeData.entries || []}
-        initialSummary={feeData.summary}
-        batches={batches}
-      />
+      {isLoading ? (
+        <div className="flex min-h-[50vh] items-center justify-center">
+          <LoadingSpinner size={28} />
+        </div>
+      ) : (
+        <FeesView
+          key={selectedMonth}
+          initialMonth={selectedMonth}
+          initialEntries={entries}
+          initialSummary={summary}
+          batches={batches}
+        />
+      )}
     </DashboardShell>
+  );
+}
+
+export default function FeesPage() {
+  return (
+    <Suspense fallback={<PageLoadingFallback />}>
+      <FeesContent />
+    </Suspense>
   );
 }
