@@ -1,6 +1,6 @@
 # Scribadoo Workspace App (`scribadoo`)
 
-The authenticated teacher workspace zone for **Scribadoo** (running on port `3001`), configured with `assetPrefix: "/scribadoo-static"` and proxied under clean URLs by `apps/main-app`.
+The teacher workspace zone for **Scribadoo** (running on port `3001`), configured with `assetPrefix: "/scribadoo-static"` and proxied under clean URLs by `apps/main-app`. All workspace data is stored locally in browser `IndexedDB` via `@repo/local-db`.
 
 ## Owned Routes
 
@@ -8,7 +8,7 @@ The authenticated teacher workspace zone for **Scribadoo** (running on port `300
 - `/batches` — Batch management
 - `/attendance` — Daily roll call
 - `/students`, `/students/[id]` — Student directory & individual profiles
-- `/fees` — Monthly fee ledger, bulk payments, receipts & WhatsApp reminders
+- `/fees` — Monthly fee ledger, bulk payments & receipts
 
 ## Commands
 
@@ -22,10 +22,3 @@ pnpm --filter scribadoo exec tsc --noEmit
 ```
 
 *(In normal usage, start both zones with `pnpm dev` from the repository root and open http://localhost:3000.)*
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and set:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `ALLOWED_ORIGINS` (optional locally, defaults to allowing `localhost:3000`)

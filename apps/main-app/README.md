@@ -1,14 +1,13 @@
 # Main App (`main-app`)
 
-The public, marketing, authentication, and reverse-proxy gateway zone for **Scribadoo** (running on port `3000`).
+The public, marketing, local authentication, and reverse-proxy gateway zone for **Scribadoo** (running on port `3000`).
 
 ## Owned Routes
 
 - `/` — Scribadoo landing page (`app/page.tsx`)
-- `/login` — Email/password & Google OAuth sign-in (`app/login/page.tsx`)
-- `/auth/callback` — Supabase OAuth callback (`app/auth/callback/route.ts`)
+- `/login` — Local workspace sign-in & demo account setup (`app/login/page.tsx`)
 - `/privacy`, `/terms` — Legal pages
-- Rewrites for `/dashboard*`, `/batches*`, `/attendance*`, `/students*`, `/fees*`, and `/scribadoo-static/*` → `apps/scribadoo` (`SCRIBADOO_DOMAIN`)
+- Rewrites for `/dashboard*`, `/batches*`, `/attendance*`, `/students*`, `/fees*`, and `/scribadoo-static/*` → `apps/scribadoo` (`http://localhost:3001`)
 
 ## Commands
 
@@ -21,10 +20,3 @@ pnpm --filter main-app start
 pnpm --filter main-app lint
 pnpm --filter main-app exec tsc --noEmit
 ```
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and set:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SCRIBADOO_DOMAIN` (optional locally, defaults to `http://localhost:3001`)

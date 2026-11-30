@@ -11,7 +11,7 @@ Defined in [src/index.ts](./src/index.ts):
 - `LoadingSpinner`, `PageLoadingFallback`
 - `StatusBadge`, `StatusType`
 - `SearchBar`
-- `StudentAvatar`, `getInitials`
+- `StudentAvatar`
 - `ViewModeToggle`
 - `BatchFilterDropdown`
 
