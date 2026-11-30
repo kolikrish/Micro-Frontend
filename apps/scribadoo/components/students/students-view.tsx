@@ -4,10 +4,9 @@ import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { StudentItem, StudentModal } from "./student-modal";
-import { BatchItem } from "@/types/dashboard";
+import { deleteStudent, type BatchItem } from "@repo/local-db";
 import { useDashboard } from "@/context/dashboard-context";
 import { formatPhoneNumber, formatDate } from "@/lib/utils";
-import { deleteStudent } from "@/app/actions/students";
 import {
   ViewModeToggle,
   SearchBar,
