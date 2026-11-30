@@ -83,7 +83,7 @@ export default function TermsOfServicePage() {
               2. Account &amp; Workspace Responsibility
             </h2>
             <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A3A3A3] leading-relaxed">
-              You are responsible for maintaining the security of the Google account used to sign in to Scribadoo and for all records created inside your workspace. Please notify us promptly if you suspect any unauthorized access to your account.
+              You are responsible for maintaining access to the device and browser profile used for your Scribadoo workspace and for backing up any records stored locally in your browser.
             </p>
           </section>
 

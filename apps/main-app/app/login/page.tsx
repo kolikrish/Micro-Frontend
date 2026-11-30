@@ -1,35 +1,26 @@
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { getSupabaseConfig } from "@repo/supabase";
-import { createClient } from "@repo/supabase/server";
+"use client";
+
+import { useEffect } from "react";
+import { useUser } from "@repo/local-db";
 import { PageLoadingFallback } from "@repo/ui";
 import { LoginForm } from "./login-form";
 
-async function LoginContent() {
-  const { isConfigured } = getSupabaseConfig();
+export default function LoginPage() {
+  const { user, isLoading } = useUser();
 
-  if (isConfigured) {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (user) {
-      redirect("/batches");
+  useEffect(() => {
+    if (!isLoading && user) {
+      window.location.assign("/batches");
     }
+  }, [isLoading, user]);
+
+  if (isLoading || user) {
+    return <PageLoadingFallback />;
   }
 
   return (
     <main className="min-h-screen flex items-center justify-center py-12 px-4 bg-[#FBFBF9] dark:bg-[#121212] transition-colors">
-      <LoginForm supabaseConfigured={isConfigured} />
+      <LoginForm />
     </main>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense fallback={<PageLoadingFallback />}>
-      <LoginContent />
-    </Suspense>
   );
 }

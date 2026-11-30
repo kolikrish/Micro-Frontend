@@ -78,13 +78,13 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc pl-5 flex flex-col gap-2 text-sm sm:text-base text-[#52525B] dark:text-[#A3A3A3] leading-relaxed">
               <li>
-                <strong className="text-[#18181B] dark:text-[#EDEDED]">Account details:</strong> When you sign in with Google, we receive your name, email address, and profile avatar to create and identify your teacher workspace.
+                <strong className="text-[#18181B] dark:text-[#EDEDED]">Workspace profile:</strong> When you sign in locally, we save the display name and email you enter in your browser&apos;s local storage to personalize your teacher workspace.
               </li>
               <li>
                 <strong className="text-[#18181B] dark:text-[#EDEDED]">Class &amp; student records:</strong> Information you choose to enter, including batch names, schedules, student names, grades, parent names, parent phone numbers, attendance statuses, notes, fee cycles, and payment receipts.
               </li>
               <li>
-                <strong className="text-[#18181B] dark:text-[#EDEDED]">Session cookies:</strong> Strictly necessary authentication cookies used to keep you signed in securely across page loads.
+                <strong className="text-[#18181B] dark:text-[#EDEDED]">Local session storage:</strong> Browser storage used to keep your workspace session active across pages and zones.
               </li>
             </ul>
           </section>
@@ -105,24 +105,22 @@ export default function PrivacyPolicyPage() {
 
           <section className="flex flex-col gap-3">
             <h2 className="font-heading text-xl font-bold tracking-tight">
-              3. Data Isolation &amp; Security
+              3. Local Browser Storage &amp; Isolation
             </h2>
             <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A3A3A3] leading-relaxed">
-              Your workspace data is stored in PostgreSQL via Supabase and protected by Row Level Security (RLS) policies. Every query is scoped to your authenticated teacher account so other users cannot view or modify your batches, students, attendance logs, or fee ledgers.
+              Your workspace data is stored locally in your browser via IndexedDB and scoped to your local workspace identifier. Records remain on your device and are not transmitted to external authentication or database servers.
             </p>
           </section>
 
           <section className="flex flex-col gap-3">
             <h2 className="font-heading text-xl font-bold tracking-tight">
-              4. Third-Party Infrastructure
+              4. External Integrations
             </h2>
             <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A3A3A3] leading-relaxed">
-              Scribadoo relies on trusted infrastructure providers to operate:
+              Scribadoo operates locally in your browser and only opens external links when you request them:
             </p>
             <ul className="list-disc pl-5 flex flex-col gap-2 text-sm sm:text-base text-[#52525B] dark:text-[#A3A3A3] leading-relaxed">
-              <li><strong className="text-[#18181B] dark:text-[#EDEDED]">Supabase:</strong> Authentication and encrypted database storage.</li>
-              <li><strong className="text-[#18181B] dark:text-[#EDEDED]">Google OAuth:</strong> Secure sign-in without storing separate passwords.</li>
-              <li><strong className="text-[#18181B] dark:text-[#EDEDED]">Netlify:</strong> Application hosting and edge delivery.</li>
+              <li><strong className="text-[#18181B] dark:text-[#EDEDED]">Browser IndexedDB &amp; localStorage:</strong> Local persistence for batches, students, attendance, fees, receipts, and session state.</li>
               <li><strong className="text-[#18181B] dark:text-[#EDEDED]">WhatsApp:</strong> Opened via standard links only when you initiate a message from your device.</li>
             </ul>
           </section>

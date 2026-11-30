@@ -12,7 +12,6 @@ export default function robots(): MetadataRoute.Robots {
           "/attendance",
           "/students",
           "/fees",
-          "/auth/",
         ],
       },
     ],

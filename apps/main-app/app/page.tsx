@@ -1,35 +1,23 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { getSupabaseConfig } from "@repo/supabase";
-import { createClient } from "@repo/supabase/server";
+import { useUser } from "@repo/local-db";
 import { ThemeToggle, SiteFooter } from "@repo/ui";
 import { SmoothScrollProvider } from "@/components/landing/smooth-scroll-provider";
 import { LandingMotionSections } from "@/components/landing/landing-motion-sections";
 
-export const instant = false;
-
-export default async function HomePage() {
-  let user = null;
-
-  if (getSupabaseConfig().isConfigured) {
-    const supabase = await createClient();
-    const {
-      data: { user: currentUser },
-    } = await supabase.auth.getUser();
-    user = currentUser;
-  }
+export default function HomePage() {
+  const { user, profile, isLoading } = useUser();
 
   const teacherName = user
-    ? user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      user.email?.split("@")[0] ||
-      "Teacher"
+    ? profile?.fullName || user.email?.split("@")[0] || "Teacher"
     : null;
 
   const initials = teacherName
     ? teacherName
         .split(" ")
-        .map((w: string) => w[0])
+        .map((w) => w[0])
         .filter(Boolean)
         .join("")
         .toUpperCase()
@@ -42,7 +30,6 @@ export default async function HomePage() {
     name: "Scribadoo",
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
-    url: "https://scribadoo.vinodjangid.site",
     description:
       "Digital attendance register, monthly fee ledger, digital receipt generator, and WhatsApp reminder tool built for tuition teachers and coaching classes.",
     offers: {
@@ -90,7 +77,7 @@ export default async function HomePage() {
             <div className="flex items-center gap-2 sm:gap-3">
               <ThemeToggle />
 
-              {user ? (
+              {!isLoading && user ? (
                 <>
                   <a
                     href="/dashboard"

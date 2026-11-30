@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@repo/ui";
-import { UserProvider } from "@repo/supabase";
+import { UserProvider } from "@repo/local-db";
 import "./globals.css";
 
 const geistSans = Geist({

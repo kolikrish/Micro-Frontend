@@ -1,11 +1,10 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const scribadooDomain =
-  process.env.SCRIBADOO_DOMAIN ?? "http://localhost:3001";
+const scribadooOrigin = "http://localhost:3001";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@repo/ui", "@repo/supabase"],
+  transpilePackages: ["@repo/ui", "@repo/local-db"],
   experimental: {
     agentFeedback: true,
   },
@@ -24,47 +23,47 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/dashboard",
-        destination: `${scribadooDomain}/dashboard`,
+        destination: `${scribadooOrigin}/dashboard`,
       },
       {
         source: "/dashboard/:path+",
-        destination: `${scribadooDomain}/dashboard/:path+`,
+        destination: `${scribadooOrigin}/dashboard/:path+`,
       },
       {
         source: "/batches",
-        destination: `${scribadooDomain}/batches`,
+        destination: `${scribadooOrigin}/batches`,
       },
       {
         source: "/batches/:path+",
-        destination: `${scribadooDomain}/batches/:path+`,
+        destination: `${scribadooOrigin}/batches/:path+`,
       },
       {
         source: "/attendance",
-        destination: `${scribadooDomain}/attendance`,
+        destination: `${scribadooOrigin}/attendance`,
       },
       {
         source: "/attendance/:path+",
-        destination: `${scribadooDomain}/attendance/:path+`,
+        destination: `${scribadooOrigin}/attendance/:path+`,
       },
       {
         source: "/students",
-        destination: `${scribadooDomain}/students`,
+        destination: `${scribadooOrigin}/students`,
       },
       {
         source: "/students/:path+",
-        destination: `${scribadooDomain}/students/:path+`,
+        destination: `${scribadooOrigin}/students/:path+`,
       },
       {
         source: "/fees",
-        destination: `${scribadooDomain}/fees`,
+        destination: `${scribadooOrigin}/fees`,
       },
       {
         source: "/fees/:path+",
-        destination: `${scribadooDomain}/fees/:path+`,
+        destination: `${scribadooOrigin}/fees/:path+`,
       },
       {
         source: "/scribadoo-static/:path+",
-        destination: `${scribadooDomain}/scribadoo-static/:path+`,
+        destination: `${scribadooOrigin}/scribadoo-static/:path+`,
       },
     ];
   },
