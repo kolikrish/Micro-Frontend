@@ -127,21 +127,21 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-lg bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
         <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h2 className="font-heading text-lg text-[#18181B] dark:text-[#EDEDED] font-bold tracking-tight">
+            <h2 className="font-heading text-lg text-ink font-light tracking-tight">
               {isEditing ? "Edit batch" : "New batch"}
             </h2>
-            <p className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <p className="text-xs text-muted">
               Set the schedule, timing, and default monthly tuition fee.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -156,7 +156,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="batchName" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label htmlFor="batchName" className="text-xs font-semibold text-ink">
                 Batch name
               </label>
               <input
@@ -166,13 +166,13 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Class 10 Mathematics"
-                className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="batchSubject" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
-                Subject or focus <span className="font-normal text-[#71717A] dark:text-[#A1A1AA]">(optional)</span>
+              <label htmlFor="batchSubject" className="text-xs font-semibold text-ink">
+                Subject or focus <span className="font-normal text-muted">(optional)</span>
               </label>
               <input
                 id="batchSubject"
@@ -180,12 +180,12 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Algebra & Geometry"
-                className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">Schedule days</span>
+              <span className="text-xs font-semibold text-ink">Schedule days</span>
               <div className="grid grid-cols-7 gap-1.5">
                 {WEEKDAYS.map((day) => {
                   const isSelected = selectedDays.includes(day.id);
@@ -196,8 +196,8 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                       onClick={() => toggleDay(day.id)}
                       className={`h-9 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
                         isSelected
-                          ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] border-transparent"
-                          : "bg-[#FBFBF9] dark:bg-[#141414] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] border-black/[0.08] dark:border-white/[0.08]"
+                          ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent"
+                          : "bg-subtle/70 text-muted hover:text-ink border-black/[0.08] dark:border-white/[0.08]"
                       }`}
                     >
                       {day.label}
@@ -209,7 +209,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="startTime" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="startTime" className="text-xs font-semibold text-ink">
                   Start time
                 </label>
                 <input
@@ -217,11 +217,11 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="endTime" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="endTime" className="text-xs font-semibold text-ink">
                   End time
                 </label>
                 <input
@@ -229,17 +229,17 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="batchFee" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label htmlFor="batchFee" className="text-xs font-semibold text-ink">
                 Default monthly fee
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-muted">
                   ₹
                 </span>
                 <input
@@ -251,10 +251,10 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   value={fee}
                   onChange={(e) => setFee(e.target.value)}
                   placeholder="1500"
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm font-semibold tabular-nums pl-8 pr-4 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm font-semibold tabular-nums pl-8 pr-4 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <span className="text-xs text-muted">
                 Sibling or scholarship discounts can be customized per student.
               </span>
             </div>
@@ -275,7 +275,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(false)}
-                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -297,14 +297,14 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex-1 sm:flex-initial h-9 bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-initial h-9 bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : isEditing ? "Save changes" : "Create batch"}
               </button>

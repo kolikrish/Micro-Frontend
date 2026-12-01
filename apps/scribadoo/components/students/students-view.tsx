@@ -193,16 +193,16 @@ export function StudentsView({
         <div
           key={student.id}
           onClick={() => router.push(`/students/${student.id}`)}
-          className="bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08] hover:border-black/[0.15] dark:hover:border-white/[0.16] transition-colors cursor-pointer group overflow-hidden flex flex-col justify-between"
+          className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] hover:border-black/[0.15] dark:hover:border-white/[0.16] transition-colors cursor-pointer group overflow-hidden flex flex-col justify-between"
         >
           <div className="p-4 sm:p-5 flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <StudentAvatar name={student.full_name} size="md" />
               <div className="flex flex-col min-w-0">
-                <span className="font-heading text-sm sm:text-base font-bold text-[#18181B] dark:text-[#EDEDED] group-hover:underline truncate capitalize">
+                <span className="font-heading text-sm sm:text-base font-bold text-ink group-hover:underline truncate capitalize">
                   {student.full_name}
                 </span>
-                <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] truncate">
+                <span className="text-xs text-muted truncate">
                   {student.grade || "Student"}
                   {student.parent_name ? ` · ${student.parent_name}` : ""}
                 </span>
@@ -211,10 +211,10 @@ export function StudentsView({
 
             <div className="flex items-center gap-2 shrink-0">
               <div className="text-right">
-                <span className="font-heading text-sm sm:text-base font-bold text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                <span className="font-heading text-sm sm:text-base font-bold text-ink tabular-nums">
                   ₹{totalMonthlyFee.toLocaleString("en-IN")}
                 </span>
-                <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] block leading-none mt-0.5">
+                <span className="text-[11px] text-muted block leading-none mt-0.5">
                   /mo
                 </span>
               </div>
@@ -222,7 +222,7 @@ export function StudentsView({
               <button
                 type="button"
                 onClick={(e) => handleOpenMenu(e, student)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer shrink-0"
                 title="Options"
               >
                 <MoreVertical className="w-4 h-4" />
@@ -231,7 +231,7 @@ export function StudentsView({
           </div>
 
           <div className="px-4 sm:px-5 py-3 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+            <span className="text-muted tabular-nums">
               {formatPhoneNumber(student.parent_phone)}
             </span>
 
@@ -241,27 +241,27 @@ export function StudentsView({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FBFBF9] dark:bg-[#141414] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-[#18181B] dark:text-[#EDEDED] text-xs font-medium transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-subtle/70 hover:bg-subtle text-ink text-xs font-medium transition-colors shrink-0"
                 title="Chat on WhatsApp"
               >
-                <MessageCircle className="w-3 h-3 text-[#71717A] dark:text-[#A1A1AA]" />
+                <MessageCircle className="w-3 h-3 text-muted" />
                 <span>WhatsApp</span>
               </a>
             )}
           </div>
 
-          <div className="px-4 sm:px-5 py-2.5 border-t border-black/[0.05] dark:border-white/[0.06] bg-[#FBFBF9] dark:bg-[#141414] flex items-center gap-1.5 flex-wrap">
+          <div className="px-4 sm:px-5 py-2.5 border-t border-black/[0.05] dark:border-white/[0.06] bg-subtle/70 flex items-center gap-1.5 flex-wrap">
             {student.enrollments && student.enrollments.length > 0 ? (
               student.enrollments.map((enr) => (
                 <span
                   key={enr.batch_id}
-                  className="inline-block px-2 py-0.5 rounded-md bg-[#FFFFFF] dark:bg-[#191919] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] border border-black/[0.06] dark:border-white/[0.08]"
+                  className="inline-block px-2 py-0.5 rounded-md bg-surface text-xs font-medium text-ink border border-black/[0.06] dark:border-white/[0.08]"
                 >
                   {enr.batch?.name || "Batch"}
                 </span>
               ))
             ) : (
-              <span className="text-[#71717A] dark:text-[#A1A1AA] text-xs">No batches</span>
+              <span className="text-muted text-xs">No batches</span>
             )}
           </div>
         </div>
@@ -275,10 +275,10 @@ export function StudentsView({
       {/* Header and new student button */}
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl text-[#18181B] dark:text-[#EDEDED] font-bold tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl text-ink font-light tracking-tight">
             Students
           </h1>
-          <p className="text-[#71717A] dark:text-[#A1A1AA] text-xs sm:text-sm pt-1 tabular-nums">
+          <p className="text-muted text-xs sm:text-sm pt-1 tabular-nums">
             {filteredStudents.length} of {students.length} students across active batches
           </p>
         </div>
@@ -286,7 +286,7 @@ export function StudentsView({
         <button
           type="button"
           onClick={handleOpenNewModal}
-          className="h-9 flex items-center gap-1.5 px-4 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98]"
+          className="h-10 flex items-center gap-1.5 px-4 sm:px-5 rounded-full emerald-hero-card hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[#157046]/20 transition-all cursor-pointer active:scale-[0.98]"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add student</span>
@@ -310,14 +310,14 @@ export function StudentsView({
             allLabel="All batches"
           />
 
-          <div className="flex items-center p-0.5 rounded-xl bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.08] dark:border-white/[0.1] h-9">
+          <div className="flex items-center p-0.5 rounded-xl bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9">
             <button
               type="button"
               onClick={() => handleToggleArchived(false)}
               className={`h-7 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 !showArchived
-                  ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Active
@@ -327,8 +327,8 @@ export function StudentsView({
               onClick={() => handleToggleArchived(true)}
               className={`h-7 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 showArchived
-                  ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Archived
@@ -342,17 +342,17 @@ export function StudentsView({
       </div>
 
       {filteredStudents.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08]">
-          <div className="w-11 h-11 rounded-2xl bg-[#F4F4F0] dark:bg-[#242424] text-[#71717A] dark:text-[#A1A1AA] flex items-center justify-center">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+          <div className="w-11 h-11 rounded-2xl bg-subtle text-muted flex items-center justify-center">
             <UserPlus className="w-5 h-5" />
           </div>
           <div className="max-w-md flex flex-col gap-1">
-            <h3 className="text-base font-bold text-[#18181B] dark:text-[#EDEDED]">
+            <h3 className="text-base font-light text-ink">
               {students.length === 0
                 ? "No students enrolled yet"
                 : "No students matching your filter"}
             </h3>
-            <p className="text-[#71717A] dark:text-[#A1A1AA] text-xs sm:text-sm leading-relaxed">
+            <p className="text-muted text-xs sm:text-sm leading-relaxed">
               {students.length === 0
                 ? "Add students with parent contact numbers to manage roll call and monthly fees."
                 : "Try adjusting your search query or batch filter."}
@@ -362,7 +362,7 @@ export function StudentsView({
             <button
               type="button"
               onClick={handleOpenNewModal}
-              className="mt-1 h-9 px-4 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer"
+              className="mt-1 h-9 px-4 rounded-xl bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer"
             >
               Add your first student
             </button>
@@ -378,11 +378,11 @@ export function StudentsView({
           {/* Student roster table (desktop) */}
           <div className="hidden lg:block">
             {viewMode === "table" ? (
-              <div className="rounded-2xl border border-black/[0.07] dark:border-white/[0.08] overflow-hidden bg-[#FFFFFF] dark:bg-[#191919]">
+              <div className="rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden bg-surface">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-[#FBFBF9] dark:bg-[#151515] border-b border-black/[0.06] dark:border-white/[0.07] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                      <tr className="bg-subtle/70 border-b border-black/[0.06] dark:border-white/[0.07] text-xs font-medium text-muted">
                         <th className="py-3 px-5">Student</th>
                         <th className="py-3 px-4">Grade</th>
                         <th className="py-3 px-4">Parent &amp; Contact</th>
@@ -404,33 +404,33 @@ export function StudentsView({
                           <tr
                             key={student.id}
                             onClick={() => router.push(`/students/${student.id}`)}
-                            className="hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors cursor-pointer group"
+                            className="hover:bg-subtle/60 transition-colors cursor-pointer group"
                           >
                             <td className="py-3.5 px-5">
                               <div className="flex items-center gap-3">
                                 <StudentAvatar name={student.full_name} size="sm" />
                                 <div className="flex flex-col min-w-0">
-                                  <span className="font-semibold text-sm text-[#18181B] dark:text-[#EDEDED] group-hover:underline truncate capitalize">
+                                  <span className="font-semibold text-sm text-ink group-hover:underline truncate capitalize">
                                     {student.full_name}
                                   </span>
-                                  <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                                  <span className="text-xs text-muted tabular-nums">
                                     Joined {formattedJoinedDate}
                                   </span>
                                 </div>
                               </div>
                             </td>
 
-                            <td className="py-3.5 px-4 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                            <td className="py-3.5 px-4 text-xs text-muted">
                               {student.grade || "—"}
                             </td>
 
                             <td className="py-3.5 px-4">
                               <div className="flex items-center gap-2">
                                 <div className="flex flex-col min-w-0">
-                                  <span className="text-xs font-medium text-[#18181B] dark:text-[#EDEDED] truncate">
+                                  <span className="text-xs font-medium text-ink truncate">
                                     {student.parent_name || "Parent"}
                                   </span>
-                                  <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                                  <span className="text-xs text-muted tabular-nums">
                                     {formatPhoneNumber(student.parent_phone)}
                                   </span>
                                 </div>
@@ -441,7 +441,7 @@ export function StudentsView({
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={(e) => e.stopPropagation()}
-                                    className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors shrink-0"
+                                    className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors shrink-0"
                                     title="Chat on WhatsApp"
                                   >
                                     <MessageCircle className="w-3.5 h-3.5" />
@@ -456,22 +456,22 @@ export function StudentsView({
                                   {student.enrollments.map((enr) => (
                                     <span
                                       key={enr.batch_id}
-                                      className="inline-block px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED]"
+                                      className="inline-block px-2 py-0.5 rounded-md bg-subtle text-xs font-medium text-ink"
                                     >
                                       {enr.batch?.name || "Batch"}
                                     </span>
                                   ))}
                                 </div>
                               ) : (
-                                <span className="text-[#71717A] dark:text-[#A1A1AA] text-xs">
+                                <span className="text-muted text-xs">
                                   No batches
                                 </span>
                               )}
                             </td>
 
-                            <td className="py-3.5 px-4 text-right font-semibold text-sm text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                            <td className="py-3.5 px-4 text-right font-semibold text-sm text-ink tabular-nums">
                               ₹{totalMonthlyFee.toLocaleString("en-IN")}
-                              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] font-normal ml-0.5">
+                              <span className="text-xs text-muted font-normal ml-0.5">
                                 /mo
                               </span>
                             </td>
@@ -480,7 +480,7 @@ export function StudentsView({
                               <button
                                 type="button"
                                 onClick={(e) => handleOpenMenu(e, student)}
-                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
                                 title="Options"
                               >
                                 <MoreVertical className="w-4 h-4" />
@@ -504,12 +504,12 @@ export function StudentsView({
 
       {confirmDeleteStudent && (
         <div className="fixed inset-0 z-50 bg-black/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] shadow-2xl">
+          <div className="w-full max-w-sm bg-surface rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] shadow-2xl">
             <div className="p-6 flex flex-col gap-1.5">
-              <h3 className="font-heading text-base font-bold text-[#18181B] dark:text-[#EDEDED]">
+              <h3 className="font-heading text-base font-light text-ink">
                 Delete &ldquo;{confirmDeleteStudent.full_name}&rdquo;?
               </h3>
-              <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
+              <p className="text-xs text-muted leading-relaxed">
                 This will permanently remove attendance and fee history for this student.
               </p>
             </div>
@@ -518,7 +518,7 @@ export function StudentsView({
               <button
                 type="button"
                 onClick={() => setConfirmDeleteStudent(null)}
-                className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors cursor-pointer"
+                className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -565,7 +565,7 @@ export function StudentsView({
                 left: `${Math.max(12, menuAnchor.left)}px`,
               }}
               onClick={(e) => e.stopPropagation()}
-              className="w-36 bg-[#FFFFFF] dark:bg-[#191919] rounded-xl border border-black/[0.08] dark:border-white/[0.12] p-1 z-50 flex flex-col shadow-xl"
+              className="w-36 bg-surface rounded-xl border border-black/[0.08] dark:border-white/[0.12] p-1 z-50 flex flex-col shadow-xl"
             >
               <button
                 type="button"
@@ -574,9 +574,9 @@ export function StudentsView({
                   setMenuAnchor(null);
                   handleOpenEditModal(s);
                 }}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#18181B] dark:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer text-left"
+                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink hover:bg-subtle transition-colors cursor-pointer text-left"
               >
-                <Edit className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                <Edit className="w-3.5 h-3.5 text-muted" />
                 <span>Edit student</span>
               </button>
               <button

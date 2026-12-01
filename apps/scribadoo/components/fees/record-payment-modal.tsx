@@ -101,37 +101,37 @@ export function RecordPaymentModal({
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
         <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
           <div className="flex flex-col min-w-0">
-            <h2 className="font-heading text-lg font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED]">
+            <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               Record Payment
             </h2>
-            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] truncate">
+            <span className="text-xs text-muted truncate">
               {entry.student_name} · {entry.month}
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Hairline billing breakdown */}
-        <div className="grid grid-cols-2 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07] bg-[#FBFBF9] dark:bg-[#141414]">
+        <div className="grid grid-cols-2 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70">
           <div className="px-6 py-3.5">
-            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">Total Net Due</span>
-            <span className="font-heading text-base font-bold text-[#18181B] dark:text-[#EDEDED] tabular-nums mt-0.5 block">
+            <span className="text-xs text-muted block">Total Net Due</span>
+            <span className="font-heading text-base font-bold text-ink tabular-nums mt-0.5 block">
               ₹{Number(entry.amount_due - entry.discount).toLocaleString("en-IN")}
             </span>
           </div>
           <div className="px-6 py-3.5 text-right">
-            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">Pending Balance</span>
-            <span className="font-heading text-base font-bold text-[#18181B] dark:text-[#EDEDED] tabular-nums mt-0.5 block">
+            <span className="text-xs text-muted block">Pending Balance</span>
+            <span className="font-heading text-base font-bold text-ink tabular-nums mt-0.5 block">
               ₹{Number(entry.balance_remaining).toLocaleString("en-IN")}
             </span>
           </div>
@@ -146,11 +146,11 @@ export function RecordPaymentModal({
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="payAmount" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label htmlFor="payAmount" className="text-xs font-semibold text-ink">
                 Amount received
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-semibold text-[#71717A] dark:text-[#A1A1AA]">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-semibold text-muted">
                   ₹
                 </span>
                 <input
@@ -162,14 +162,14 @@ export function RecordPaymentModal({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="2500"
-                  className="w-full pl-8 pr-4 h-11 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] font-heading text-lg font-bold tabular-nums rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full pl-8 pr-4 h-11 bg-subtle/70 text-ink font-heading text-lg font-bold tabular-nums rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
               {entry.balance_remaining > 0 && Number(amount) !== entry.balance_remaining && (
                 <button
                   type="button"
                   onClick={() => setAmount(String(entry.balance_remaining))}
-                  className="text-xs text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] text-left underline underline-offset-2 cursor-pointer"
+                  className="text-xs text-muted hover:text-ink text-left underline underline-offset-2 cursor-pointer"
                 >
                   Use full remaining balance (₹{entry.balance_remaining.toLocaleString("en-IN")})
                 </button>
@@ -177,7 +177,7 @@ export function RecordPaymentModal({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label className="text-xs font-semibold text-ink">
                 Payment method
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -191,8 +191,8 @@ export function RecordPaymentModal({
                       onClick={() => setPaymentMethod(method.id)}
                       className={`h-10 px-3 rounded-xl text-xs font-medium flex items-center gap-2 border transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] border-transparent font-semibold"
-                          : "bg-[#FBFBF9] dark:bg-[#141414] text-[#71717A] dark:text-[#A1A1AA] border-black/[0.08] dark:border-white/[0.08] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                          ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
+                          : "bg-subtle/70 text-muted border-black/[0.08] dark:border-white/[0.08] hover:text-ink"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -204,7 +204,7 @@ export function RecordPaymentModal({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="paymentDate" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label htmlFor="paymentDate" className="text-xs font-semibold text-ink">
                 Payment date
               </label>
               <input
@@ -212,13 +212,13 @@ export function RecordPaymentModal({
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full px-3.5 h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-xs font-medium rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full px-3.5 h-10 bg-subtle/70 text-ink text-xs font-medium rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="payNotes" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
-                Reference or note <span className="text-[#71717A] dark:text-[#A1A1AA] font-normal">(optional)</span>
+              <label htmlFor="payNotes" className="text-xs font-semibold text-ink">
+                Reference or note <span className="text-muted font-normal">(optional)</span>
               </label>
               <input
                 id="payNotes"
@@ -226,7 +226,7 @@ export function RecordPaymentModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. GPay ref #8492 or Received in cash"
-                className="w-full px-3.5 h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-xs rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full px-3.5 h-10 bg-subtle/70 text-ink text-xs rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
               />
             </div>
           </div>
@@ -236,14 +236,14 @@ export function RecordPaymentModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="h-9 px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+              className="h-9 px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="h-9 px-5 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+              className="h-9 px-5 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{isSubmitting ? "Recording..." : "Save payment"}</span>

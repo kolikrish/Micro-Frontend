@@ -4,46 +4,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Light Mode (Anti-AI-Slop Softened Canvas) */
-  --page-bg: #FBFBF9;
+  /* Light Mode — Donezo Forest Emerald & Soft Stone */
+  --page-bg: #F3F5F4;
   --surface-bg: #FFFFFF;
-  --surface-subtle: #F4F4F0;
-  --surface-active: #EAEAE6;
+  --surface-subtle: #EFF3F0;
+  --surface-active: #E3EAE5;
 
-  /* Refined Apple-Style Hairline Borders */
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --border-focus: #18181B;
+  --border-subtle: rgba(17, 42, 28, 0.08);
+  --border-focus: #157046;
 
-  /* Obsidian Slate Typography & Accents */
-  --text-primary: #18181B;
-  --text-muted: #71717A;
-  --text-subtle: #A1A1AA;
+  --text-primary: #121D17;
+  --text-muted: #637369;
+  --text-subtle: #8F9E95;
 
-  --primary: #18181B;
-  --primary-hover: #27272A;
-  --primary-text: #FAFAFA;
+  --primary: #157046;
+  --primary-hover: #105A37;
+  --primary-text: #FFFFFF;
 }
 
 .dark,
 [data-theme="dark"],
 :root[class~="dark"],
 html.dark {
-  /* Dark Mode (Anti-AI-Slop Section 1.5: Deep Charcoal, Softened surfaces, no neon glow) */
-  --page-bg: #121212;
-  --surface-bg: #1C1C1C;
-  --surface-subtle: #262626;
-  --surface-active: #323232;
+  /* Dark Mode — Deep Forest Obsidian & Emerald */
+  --page-bg: #0B110E;
+  --surface-bg: #131C17;
+  --surface-subtle: #1A2720;
+  --surface-active: #22332A;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-focus: #EDEDED;
+  --border-focus: #28A76B;
 
-  --text-primary: #EDEDED;
-  --text-muted: #A1A1AA;
-  --text-subtle: #71717A;
+  --text-primary: #ECF3EE;
+  --text-muted: #8EA296;
+  --text-subtle: #607368;
 
-  --primary: #EDEDED;
-  --primary-hover: #FFFFFF;
-  --primary-text: #121212;
+  --primary: #1E8C58;
+  --primary-hover: #25A368;
+  --primary-text: #FFFFFF;
 }
 
 @theme inline {
@@ -77,19 +75,50 @@ body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Hard guarantees for body canvas matching theme selector */
 html.dark body {
-  background-color: #121212;
-  color: #EDEDED;
+  background-color: #0B110E;
+  color: #ECF3EE;
 }
+
 html:not(.dark) body {
-  background-color: #FBFBF9;
-  color: #18181B;
+  background-color: #F3F5F4;
+  color: #121D17;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading), sans-serif;
   letter-spacing: -0.025em;
+}
+
+/* Signature Donezo emerald hero gradient */
+.emerald-hero-card {
+  background: linear-gradient(140deg, #177D4E 0%, #115E3A 56%, #0A3E26 100%);
+}
+
+/* Dark forest card with organic curved light-wave subtle accent */
+.forest-wave-card {
+  background: linear-gradient(155deg, #0D291C 0%, #071910 100%);
+}
+
+/* Diagonal stripe texture for pending/unscheduled visual indicators */
+.hatch-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(99, 115, 105, 0.22),
+    rgba(99, 115, 105, 0.22) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+html.dark .hatch-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(142, 162, 150, 0.2),
+    rgba(142, 162, 150, 0.2) 3px,
+    transparent 3px,
+    transparent 7px
+  );
 }
 
 /* Accessible focus indicator for keyboard only */

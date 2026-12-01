@@ -25,14 +25,14 @@ export function StudentAvatar({
   className = "",
 }: StudentAvatarProps) {
   const sizeClasses = {
-    sm: "w-7 h-7 text-xs rounded-lg",
-    md: "w-9 h-9 text-xs rounded-xl",
-    lg: "w-11 h-11 text-sm rounded-2xl",
+    sm: "w-8 h-8 text-xs rounded-full",
+    md: "w-9 h-9 text-xs rounded-full",
+    lg: "w-11 h-11 text-sm rounded-full",
   }[size];
 
   return (
     <div
-      className={`${sizeClasses} bg-[#F4F4F0] dark:bg-[#262626] text-[#71717A] dark:text-[#A1A1AA] font-bold flex items-center justify-center shrink-0 border border-black/[0.04] dark:border-white/[0.06] ${className}`}
+      className={`${sizeClasses} bg-[#E7F5ED] dark:bg-[#173626] text-[#146C43] dark:text-[#63D699] font-bold flex items-center justify-center shrink-0 border border-[#157046]/15 dark:border-[#28A76B]/25 ${className}`}
     >
       {getInitials(name)}
     </div>

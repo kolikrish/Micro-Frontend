@@ -152,7 +152,7 @@ export function StudentProfileView({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <Link
           href="/students"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to students</span>
@@ -163,7 +163,7 @@ export function StudentProfileView({
             type="button"
             onClick={handleToggleArchive}
             disabled={isArchiving}
-            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
           >
             {isArchiving
               ? "Saving..."
@@ -175,7 +175,7 @@ export function StudentProfileView({
           <button
             type="button"
             onClick={handleOpenModal}
-            className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold transition-colors cursor-pointer"
+            className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" />
             <span>Edit student</span>
@@ -184,28 +184,28 @@ export function StudentProfileView({
       </div>
 
       {/* Student profile header */}
-      <section className="bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div className="flex items-center gap-4 min-w-0">
           <StudentAvatar name={student.full_name} size="lg" />
 
           <div className="flex flex-col gap-1 min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] capitalize">
+              <h1 className="font-heading text-xl sm:text-2xl font-light tracking-tight text-ink capitalize">
                 {student.full_name}
               </h1>
               {student.grade && (
-                <span className="px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#242424] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                <span className="px-2 py-0.5 rounded-md bg-subtle text-xs font-medium text-muted">
                   {student.grade}
                 </span>
               )}
               {student.is_archived && (
-                <span className="px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                <span className="px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium text-muted">
                   Archived
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#71717A] dark:text-[#A1A1AA] flex-wrap tabular-nums">
+            <div className="flex items-center gap-2 text-xs text-muted flex-wrap tabular-nums">
               <span>Joined {formatDate(student.joined_date)}</span>
               <span>·</span>
               <span>
@@ -217,11 +217,11 @@ export function StudentProfileView({
         </div>
 
         <div className="sm:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-black/[0.06] dark:border-white/[0.07] w-full sm:w-auto flex sm:flex-col justify-between sm:justify-start items-center sm:items-end">
-          <span className="font-heading text-xl sm:text-2xl font-bold text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+          <span className="font-heading text-xl sm:text-2xl font-bold text-ink tabular-nums">
             ₹{totalMonthlyFee.toLocaleString("en-IN")}
-            <span className="text-xs font-normal text-[#71717A] dark:text-[#A1A1AA]">/mo</span>
+            <span className="text-xs font-normal text-muted">/mo</span>
           </span>
-          <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          <span className="text-xs text-muted">
             Monthly billing
           </span>
         </div>
@@ -230,58 +230,58 @@ export function StudentProfileView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Attendance summary and recent records */}
-          <section className="bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
+          <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
             <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <h2 className="text-sm font-light text-ink">
                   Attendance Record
                 </h2>
-                <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   Cumulative sessions across enrolled batches
                 </p>
               </div>
 
               {attendanceSummary && attendanceSummary.totalDays > 0 && (
-                <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                <span className="text-xs font-semibold text-ink tabular-nums">
                   {attendanceSummary.attendancePercentage}% turnout
                 </span>
               )}
             </div>
 
             {!attendanceSummary || attendanceSummary.totalDays === 0 ? (
-              <div className="px-5 py-10 text-center text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <div className="px-5 py-10 text-center text-xs text-muted">
                 No attendance recorded yet. Records accumulate during batch roll calls.
               </div>
             ) : (
               <div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-black/[0.06] dark:border-white/[0.07]">
                   <div className="px-5 py-3.5 border-r border-b sm:border-b-0 border-black/[0.06] dark:border-white/[0.07]">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Total classes</span>
-                    <span className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums">
+                    <span className="text-xs text-muted">Total classes</span>
+                    <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.totalDays}
                     </span>
                   </div>
                   <div className="px-5 py-3.5 border-b sm:border-b-0 sm:border-r border-black/[0.06] dark:border-white/[0.07]">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Present</span>
-                    <span className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums">
+                    <span className="text-xs text-muted">Present</span>
+                    <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.presentDays}
                     </span>
                   </div>
                   <div className="px-5 py-3.5 border-r border-black/[0.06] dark:border-white/[0.07]">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Absent</span>
-                    <span className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums">
+                    <span className="text-xs text-muted">Absent</span>
+                    <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.absentDays}
                     </span>
                   </div>
                   <div className="px-5 py-3.5">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Late</span>
-                    <span className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums">
+                    <span className="text-xs text-muted">Late</span>
+                    <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.lateDays}
                     </span>
                   </div>
                 </div>
 
-                <div className="px-5 py-2.5 bg-[#FBFBF9] dark:bg-[#151515] border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                <div className="px-5 py-2.5 bg-subtle/70 border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted">
                   Recent sessions (Latest 30)
                 </div>
 
@@ -289,17 +289,17 @@ export function StudentProfileView({
                   {attendanceSummary.recentRecords.map((rec) => (
                     <div
                       key={rec.id}
-                      className="px-5 py-3 flex items-center justify-between text-xs hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors gap-3"
+                      className="px-5 py-3 flex items-center justify-between text-xs hover:bg-subtle/60 transition-colors gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="font-medium text-[#18181B] dark:text-[#EDEDED] tabular-nums shrink-0">
+                        <span className="font-medium text-ink tabular-nums shrink-0">
                           {formatDate(rec.date)}
                         </span>
-                        <span className="text-[#71717A] dark:text-[#A1A1AA] truncate">
+                        <span className="text-muted truncate">
                           {rec.batch_name}
                         </span>
                         {rec.note && (
-                          <span className="text-[#71717A] dark:text-[#A1A1AA] italic truncate max-w-[180px]">
+                          <span className="text-muted italic truncate max-w-[180px]">
                             &ldquo;{rec.note}&rdquo;
                           </span>
                         )}
@@ -314,20 +314,20 @@ export function StudentProfileView({
           </section>
 
           {/* Fee records and payment history */}
-          <section className="bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
+          <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
             <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <h2 className="text-sm font-light text-ink">
                   Fee Ledger &amp; Payments
                 </h2>
-                <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   Monthly billing cycles and payment receipts
                 </p>
               </div>
 
               <Link
                 href="/fees"
-                className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] inline-flex items-center gap-1 transition-colors group"
+                className="text-xs font-medium text-muted hover:text-ink inline-flex items-center gap-1 transition-colors group"
               >
                 <span>Open ledger</span>
                 <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
@@ -335,33 +335,33 @@ export function StudentProfileView({
             </div>
 
             {!feeHistory || (feeHistory.records.length === 0 && feeHistory.transactions.length === 0) ? (
-              <div className="px-5 py-10 text-center text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <div className="px-5 py-10 text-center text-xs text-muted">
                 No fee records generated yet. Monthly fee cycles generate automatically on the Fee Ledger page.
               </div>
             ) : (
               <div>
                 <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07]">
                   <div className="px-5 py-3.5">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Total Paid</span>
-                    <span className="font-heading text-base sm:text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums truncate">
+                    <span className="text-xs text-muted">Total Paid</span>
+                    <span className="font-heading text-base sm:text-xl font-bold text-ink mt-0.5 block tabular-nums truncate">
                       ₹{feeHistory.totalLifetimePaid.toLocaleString("en-IN")}
                     </span>
                   </div>
                   <div className="px-5 py-3.5">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Balance Dues</span>
-                    <span className="font-heading text-base sm:text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums truncate">
+                    <span className="text-xs text-muted">Balance Dues</span>
+                    <span className="font-heading text-base sm:text-xl font-bold text-ink mt-0.5 block tabular-nums truncate">
                       ₹{feeHistory.totalPendingDues.toLocaleString("en-IN")}
                     </span>
                   </div>
                   <div className="px-5 py-3.5">
-                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Billing Cycles</span>
-                    <span className="font-heading text-base sm:text-xl font-bold text-[#18181B] dark:text-[#EDEDED] mt-0.5 block tabular-nums">
+                    <span className="text-xs text-muted">Billing Cycles</span>
+                    <span className="font-heading text-base sm:text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {feeHistory.records.length}
                     </span>
                   </div>
                 </div>
 
-                <div className="px-5 py-2.5 bg-[#FBFBF9] dark:bg-[#151515] border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+                <div className="px-5 py-2.5 bg-subtle/70 border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted">
                   Monthly billing records
                 </div>
 
@@ -373,19 +373,19 @@ export function StudentProfileView({
                     return (
                       <div
                         key={rec.id}
-                        className="px-5 py-3 flex items-center justify-between text-xs hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors flex-wrap gap-2"
+                        className="px-5 py-3 flex items-center justify-between text-xs hover:bg-subtle/60 transition-colors flex-wrap gap-2"
                       >
                         <div className="flex items-center gap-3 flex-wrap">
-                          <span className="font-semibold text-[#18181B] dark:text-[#EDEDED] min-w-[68px] tabular-nums">
+                          <span className="font-semibold text-ink min-w-[68px] tabular-nums">
                             {rec.month}
                           </span>
-                          <div className="flex items-center gap-2 text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                          <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
                             <span>Due ₹{rec.amount_due.toLocaleString("en-IN")}</span>
                             {rec.discount > 0 && <span>(-₹{rec.discount})</span>}
                             <span>·</span>
                             <span>Paid ₹{rec.amount_paid.toLocaleString("en-IN")}</span>
                             {balance > 0 && (
-                              <span className="font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                              <span className="font-semibold text-ink">
                                 · Bal ₹{balance.toLocaleString("en-IN")}
                               </span>
                             )}
@@ -397,7 +397,7 @@ export function StudentProfileView({
 
                           <Link
                             href={`/fees?month=${rec.month}`}
-                            className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors"
+                            className="text-xs font-medium text-muted hover:text-ink transition-colors"
                           >
                             Collect &rarr;
                           </Link>
@@ -409,7 +409,7 @@ export function StudentProfileView({
 
                 {feeHistory.transactions.length > 0 && (
                   <>
-                    <div className="px-5 py-2.5 bg-[#FBFBF9] dark:bg-[#151515] border-y border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                    <div className="px-5 py-2.5 bg-subtle/70 border-y border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted tabular-nums">
                       Payment receipts ({feeHistory.transactions.length})
                     </div>
 
@@ -421,27 +421,27 @@ export function StudentProfileView({
                         return (
                           <div
                             key={tx.id}
-                            className="px-5 py-3 flex items-center justify-between text-xs hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors flex-wrap gap-2"
+                            className="px-5 py-3 flex items-center justify-between text-xs hover:bg-subtle/60 transition-colors flex-wrap gap-2"
                           >
                             <div className="flex items-center gap-3 flex-wrap">
-                              <span className="font-semibold font-mono text-xs text-[#18181B] dark:text-[#EDEDED]">
+                              <span className="font-semibold font-mono text-xs text-ink">
                                 {tx.receipt_number}
                               </span>
-                              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                              <span className="text-xs text-muted tabular-nums">
                                 {formatDate(tx.payment_date)}
                               </span>
-                              <span className="text-[11px] uppercase px-1.5 py-0.5 rounded bg-[#F4F4F0] dark:bg-[#242424] text-[#71717A] dark:text-[#A1A1AA]">
+                              <span className="text-[11px] uppercase px-1.5 py-0.5 rounded bg-subtle text-muted">
                                 {tx.payment_method.replace("_", " ")}
                               </span>
                               {tx.notes && (
-                                <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] italic truncate max-w-[140px]">
+                                <span className="text-xs text-muted italic truncate max-w-[140px]">
                                   &ldquo;{tx.notes}&rdquo;
                                 </span>
                               )}
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <span className="font-semibold text-xs text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                              <span className="font-semibold text-xs text-ink tabular-nums">
                                 ₹{tx.amount.toLocaleString("en-IN")}
                               </span>
 
@@ -460,9 +460,9 @@ export function StudentProfileView({
                                     teacherName: profile?.fullName || "Tuition Teacher",
                                   })
                                 }
-                                className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] transition-colors flex items-center gap-1 cursor-pointer"
+                                className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors flex items-center gap-1 cursor-pointer"
                               >
-                                <Receipt className="w-3 h-3 text-[#71717A] dark:text-[#A1A1AA]" />
+                                <Receipt className="w-3 h-3 text-muted" />
                                 <span>Receipt</span>
                               </button>
                             </div>
@@ -479,23 +479,23 @@ export function StudentProfileView({
 
         {/* Parent contact and enrolled batches sidebar */}
         <aside className="lg:col-span-1">
-          <div className="bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden">
+          <div className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden">
             <div className="p-5 flex flex-col gap-3">
-              <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <span className="text-xs font-semibold text-ink">
                 Parent &amp; Contact
               </span>
 
               <div className="flex flex-col gap-2.5 text-xs">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[#71717A] dark:text-[#A1A1AA]">Parent name</span>
-                  <span className="font-semibold text-sm text-[#18181B] dark:text-[#EDEDED]">
+                  <span className="text-muted">Parent name</span>
+                  <span className="font-semibold text-sm text-ink">
                     {student.parent_name || "Not specified"}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[#71717A] dark:text-[#A1A1AA]">Contact phone</span>
-                  <span className="font-semibold text-sm text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                  <span className="text-muted">Contact phone</span>
+                  <span className="font-semibold text-sm text-ink tabular-nums">
                     {formatPhoneNumber(student.parent_phone)}
                   </span>
                 </div>
@@ -507,9 +507,9 @@ export function StudentProfileView({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 h-9 w-full flex items-center justify-center gap-2 rounded-xl bg-[#FBFBF9] dark:bg-[#141414] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold text-[#18181B] dark:text-[#EDEDED] transition-colors cursor-pointer"
+                    className="mt-1 h-9 w-full flex items-center justify-center gap-2 rounded-xl bg-subtle/70 hover:bg-subtle border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold text-ink transition-colors cursor-pointer"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                    <MessageCircle className="w-3.5 h-3.5 text-muted" />
                     <span>Chat on WhatsApp</span>
                   </a>
                 )}
@@ -518,16 +518,16 @@ export function StudentProfileView({
 
             <div className="p-5 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <span className="text-xs font-semibold text-ink">
                   Enrolled Batches
                 </span>
-                <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                <span className="text-xs text-muted tabular-nums">
                   {student.enrollments?.length || 0} active
                 </span>
               </div>
 
               {!student.enrollments || student.enrollments.length === 0 ? (
-                <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                <div className="text-xs text-muted">
                   Not enrolled in any batches.
                 </div>
               ) : (
@@ -542,21 +542,21 @@ export function StudentProfileView({
                     return (
                       <div key={enr.batch_id} className="py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-xs text-[#18181B] dark:text-[#EDEDED]">
+                          <span className="font-semibold text-xs text-ink">
                             {enr.batch?.name || "Batch"}
                           </span>
-                          <span className="font-semibold text-xs text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                          <span className="font-semibold text-xs text-ink tabular-nums">
                             ₹{fee.toLocaleString("en-IN")}/mo
                           </span>
                         </div>
 
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#71717A] dark:text-[#A1A1AA]">
+                          <span className="text-muted">
                             {isOverridden ? "Custom rate" : "Standard fee"}
                           </span>
                           <Link
                             href="/batches"
-                            className="text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors"
+                            className="text-muted hover:text-ink transition-colors"
                           >
                             View batch &rarr;
                           </Link>
@@ -570,30 +570,30 @@ export function StudentProfileView({
 
             <div className="p-5 flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <span className="text-xs font-semibold text-ink">
                   Teacher Notes
                 </span>
                 <button
                   type="button"
                   onClick={handleOpenModal}
-                  className="text-xs text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] underline cursor-pointer"
+                  className="text-xs text-muted hover:text-ink underline cursor-pointer"
                 >
                   Edit
                 </button>
               </div>
 
               {student.notes ? (
-                <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] leading-relaxed italic">
+                <p className="text-xs text-muted leading-relaxed italic">
                   &ldquo;{student.notes}&rdquo;
                 </p>
               ) : (
-                <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] italic">
+                <span className="text-xs text-muted italic">
                   No notes added for this student.
                 </span>
               )}
             </div>
 
-            <div className="p-5 flex flex-col gap-2 bg-[#FBFBF9] dark:bg-[#151515]">
+            <div className="p-5 flex flex-col gap-2 bg-subtle/70">
               {deleteError && (
                 <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-xs text-red-600 dark:text-red-400">
                   {deleteError}
@@ -602,10 +602,10 @@ export function StudentProfileView({
 
               <div className="flex items-center justify-between gap-2">
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-[#71717A] dark:text-[#A1A1AA]">
+                  <span className="text-xs font-semibold text-muted">
                     Delete record
                   </span>
-                  <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                  <span className="text-xs text-muted">
                     Permanently remove student
                   </span>
                 </div>
@@ -615,7 +615,7 @@ export function StudentProfileView({
                     <button
                       type="button"
                       onClick={() => setShowDeleteConfirm(false)}
-                      className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] transition-colors cursor-pointer"
+                      className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -632,7 +632,7 @@ export function StudentProfileView({
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(true)}
-                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:border-red-500/40 text-[#71717A] dark:text-[#A1A1AA] hover:text-red-600 dark:hover:text-red-400 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1"
+                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:border-red-500/40 text-muted hover:text-red-600 dark:hover:text-red-400 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Delete</span>

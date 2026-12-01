@@ -16,16 +16,16 @@ export function ViewModeToggle({
 }: ViewModeToggleProps) {
   return (
     <div
-      className={`inline-flex items-center p-1 rounded-xl bg-[#FFFFFF] dark:bg-[#1C1C1C] border border-black/[0.08] dark:border-white/[0.12] h-9 shrink-0 ${className}`}
+      className={`inline-flex items-center p-1 rounded-full bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9 shrink-0 ${className}`}
     >
       <button
         type="button"
         onClick={() => onChange("table")}
         title="List view"
-        className={`h-7 px-2.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+        className={`h-7 px-3 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
           view === "table"
-            ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold shadow-2xs"
-            : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+            ? "bg-primary text-primary-text font-semibold shadow-2xs"
+            : "text-muted hover:text-ink"
         }`}
       >
         <List className="w-3.5 h-3.5" />
@@ -36,10 +36,10 @@ export function ViewModeToggle({
         type="button"
         onClick={() => onChange("cards")}
         title="Grid cards view"
-        className={`h-7 px-2.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+        className={`h-7 px-3 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
           view === "cards"
-            ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold shadow-2xs"
-            : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+            ? "bg-primary text-primary-text font-semibold shadow-2xs"
+            : "text-muted hover:text-ink"
         }`}
       >
         <LayoutGrid className="w-3.5 h-3.5" />

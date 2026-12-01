@@ -88,14 +88,14 @@ export function WhatsappReminderModal({
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
         <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h2 className="font-heading text-lg font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED]">
+            <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               WhatsApp Fee Reminder
             </h2>
-            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+            <span className="text-xs text-muted tabular-nums">
               {student.studentName} · ₹{student.balanceRemaining.toLocaleString("en-IN")} pending
             </span>
           </div>
@@ -103,7 +103,7 @@ export function WhatsappReminderModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -111,7 +111,7 @@ export function WhatsappReminderModal({
 
         <div className="p-6 flex flex-col gap-5 overflow-y-auto">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+            <label className="text-xs font-semibold text-ink">
               Message template
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -128,8 +128,8 @@ export function WhatsappReminderModal({
                   onClick={() => setSelectedTemplate(tpl.id)}
                   className={`h-9 px-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                     selectedTemplate === tpl.id
-                      ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] border-transparent font-semibold"
-                      : "bg-[#FBFBF9] dark:bg-[#141414] border-black/[0.08] dark:border-white/[0.08] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                      ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
+                      : "bg-subtle/70 border-black/[0.08] dark:border-white/[0.08] text-muted hover:text-ink"
                   }`}
                 >
                   {tpl.label}
@@ -140,10 +140,10 @@ export function WhatsappReminderModal({
 
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label className="text-xs font-semibold text-ink">
                 Message preview
               </label>
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+              <span className="text-xs text-muted tabular-nums">
                 To: {student.parentPhone}
               </span>
             </div>
@@ -152,7 +152,7 @@ export function WhatsappReminderModal({
               rows={4}
               value={customText}
               onChange={(e) => setCustomText(e.target.value)}
-              className="w-full p-3.5 bg-[#FBFBF9] dark:bg-[#141414] border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs text-[#18181B] dark:text-[#EDEDED] leading-relaxed outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors resize-none"
+              className="w-full p-3.5 bg-subtle/70 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs text-ink leading-relaxed outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors resize-none"
             />
           </div>
         </div>
@@ -161,7 +161,7 @@ export function WhatsappReminderModal({
           <button
             type="button"
             onClick={handleCopy}
-            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] transition-colors cursor-pointer flex items-center gap-1.5"
+            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center gap-1.5"
           >
             {copied ? (
               <>
@@ -170,7 +170,7 @@ export function WhatsappReminderModal({
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                <Copy className="w-3.5 h-3.5 text-muted" />
                 <span>Copy text</span>
               </>
             )}
@@ -180,7 +180,7 @@ export function WhatsappReminderModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+              className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -191,7 +191,7 @@ export function WhatsappReminderModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="h-9 px-4 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] hover:bg-[#27272A] dark:hover:bg-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-9 px-4 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Open in WhatsApp</span>

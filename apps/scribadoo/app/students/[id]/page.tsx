@@ -94,7 +94,7 @@ function StudentDetailContent() {
         </div>
       ) : notFoundState || !student ? (
         <div className="mx-auto max-w-md py-16 text-center">
-          <h1 className="font-heading text-xl font-bold text-[#18181B] dark:text-[#EDEDED]">
+          <h1 className="font-heading text-xl font-light text-[#18181B] dark:text-[#EDEDED]">
             Student not found
           </h1>
           <p className="mt-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">

@@ -75,38 +75,38 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
         <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h2 className="font-heading text-lg font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED]">
+            <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               Payment Receipt
             </h2>
-            <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+            <span className="text-xs font-mono text-muted">
               {receiptData.receiptNumber}
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Clean editorial voucher surface */}
-        <div className="px-6 py-6 bg-[#FBFBF9] dark:bg-[#141414] flex flex-col">
+        <div className="px-6 py-6 bg-subtle/70 flex flex-col">
           <div className="pb-5 border-b border-black/[0.08] dark:border-white/[0.08] flex items-baseline justify-between gap-4">
             <div>
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">
+              <span className="text-xs text-muted block">
                 Amount Received
               </span>
-              <span className="font-heading text-3xl font-extrabold tracking-tight text-[#18181B] dark:text-[#EDEDED] tabular-nums mt-1 block">
+              <span className="font-heading text-3xl font-extrabold tracking-tight text-ink tabular-nums mt-1 block">
                 ₹{Number(receiptData.amount).toLocaleString("en-IN")}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] text-xs font-semibold shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold shrink-0">
               <Check className="w-3 h-3" />
               <span>Confirmed</span>
             </span>
@@ -114,51 +114,51 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
 
           <dl className="divide-y divide-black/[0.05] dark:divide-white/[0.06] text-xs">
             <div className="py-3 flex items-center justify-between gap-4">
-              <dt className="text-[#71717A] dark:text-[#A1A1AA]">Student</dt>
-              <dd className="font-semibold text-[#18181B] dark:text-[#EDEDED] text-right">
+              <dt className="text-muted">Student</dt>
+              <dd className="font-semibold text-ink text-right">
                 {receiptData.studentName}
               </dd>
             </div>
             {receiptData.parentName && (
               <div className="py-3 flex items-center justify-between gap-4">
-                <dt className="text-[#71717A] dark:text-[#A1A1AA]">Parent</dt>
-                <dd className="font-medium text-[#18181B] dark:text-[#EDEDED] text-right">
+                <dt className="text-muted">Parent</dt>
+                <dd className="font-medium text-ink text-right">
                   {receiptData.parentName}
                 </dd>
               </div>
             )}
             <div className="py-3 flex items-center justify-between gap-4">
-              <dt className="text-[#71717A] dark:text-[#A1A1AA]">Billing month</dt>
-              <dd className="font-medium text-[#18181B] dark:text-[#EDEDED] text-right">
+              <dt className="text-muted">Billing month</dt>
+              <dd className="font-medium text-ink text-right">
                 {formattedMonth}
               </dd>
             </div>
             <div className="py-3 flex items-center justify-between gap-4">
-              <dt className="text-[#71717A] dark:text-[#A1A1AA]">Payment date</dt>
-              <dd className="font-medium text-[#18181B] dark:text-[#EDEDED] text-right tabular-nums">
+              <dt className="text-muted">Payment date</dt>
+              <dd className="font-medium text-ink text-right tabular-nums">
                 {receiptData.paymentDate || "Today"}
               </dd>
             </div>
             <div className="py-3 flex items-center justify-between gap-4">
-              <dt className="text-[#71717A] dark:text-[#A1A1AA]">Payment mode</dt>
-              <dd className="font-semibold uppercase text-[#18181B] dark:text-[#EDEDED] text-right">
+              <dt className="text-muted">Payment mode</dt>
+              <dd className="font-semibold uppercase text-ink text-right">
                 {receiptData.paymentMethod.replace("_", " ")}
               </dd>
             </div>
             <div className="py-3 pb-0 flex items-center justify-between gap-4">
-              <dt className="text-[#71717A] dark:text-[#A1A1AA]">Issued by</dt>
-              <dd className="font-medium text-[#18181B] dark:text-[#EDEDED] text-right">
+              <dt className="text-muted">Issued by</dt>
+              <dd className="font-medium text-ink text-right">
                 {receiptData.teacherName || "Tuition Teacher"}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="px-6 py-4 bg-[#FFFFFF] dark:bg-[#191919] border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center gap-2">
+        <div className="px-6 py-4 bg-surface border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center gap-2">
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full sm:flex-1 h-9 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full sm:flex-1 h-9 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
             {copied ? (
               <>
@@ -167,7 +167,7 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                <Copy className="w-3.5 h-3.5 text-muted" />
                 <span>Copy receipt</span>
               </>
             )}
@@ -178,7 +178,7 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 h-9 px-4 rounded-xl bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+              className="w-full sm:flex-1 h-9 px-4 rounded-xl bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Share on WhatsApp</span>

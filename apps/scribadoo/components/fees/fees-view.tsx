@@ -277,9 +277,9 @@ export function FeesView({
       return (
         <div
           key={entry.student_id}
-          className={`bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border overflow-hidden flex flex-col justify-between transition-colors ${
+          className={`bg-surface rounded-2xl border overflow-hidden flex flex-col justify-between transition-colors ${
             isSelected
-              ? "border-[#18181B] dark:border-[#EDEDED]"
+              ? "border-[#157046] dark:border-[#28A76B]"
               : "border-black/[0.07] dark:border-white/[0.08] hover:border-black/[0.15] dark:hover:border-white/[0.15]"
           }`}
         >
@@ -294,19 +294,19 @@ export function FeesView({
                   className="mt-1 cursor-pointer disabled:opacity-30 shrink-0"
                 >
                   {isSelected ? (
-                    <CheckSquare className="w-4 h-4 text-[#18181B] dark:text-[#EDEDED]" />
+                    <CheckSquare className="w-4 h-4 text-ink" />
                   ) : (
-                    <Square className="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                    <Square className="w-4 h-4 text-muted" />
                   )}
                 </button>
 
                 <StudentAvatar name={entry.student_name} size="md" />
 
                 <div className="flex flex-col min-w-0">
-                  <span className="font-heading font-bold text-sm text-[#18181B] dark:text-[#EDEDED] truncate capitalize">
+                  <span className="font-heading font-bold text-sm text-ink truncate capitalize">
                     {entry.student_name}
                   </span>
-                  <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] truncate">
+                  <span className="text-xs text-muted truncate">
                     {entry.grade || "Student"} {entry.parent_name ? `· ${entry.parent_name}` : ""}
                   </span>
                 </div>
@@ -320,44 +320,44 @@ export function FeesView({
                 entry.enrolled_batches.map((b) => (
                   <span
                     key={b.batch_id}
-                    className="px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#242424] text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]"
+                    className="px-2 py-0.5 rounded-md bg-subtle text-xs font-medium text-muted"
                   >
                     {b.batch_name}
                   </span>
                 ))
               ) : (
-                <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">No batches</span>
+                <span className="text-xs text-muted">No batches</span>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-t border-black/[0.06] dark:border-white/[0.07] text-xs">
             <div className="px-4 py-3">
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">Fee Due</span>
-              <span className="font-heading font-semibold text-sm text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+              <span className="text-xs text-muted block">Fee Due</span>
+              <span className="font-heading font-semibold text-sm text-ink tabular-nums">
                 ₹{Number(entry.amount_due - entry.discount).toLocaleString("en-IN")}
               </span>
             </div>
             <div className="px-4 py-3">
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">Paid</span>
-              <span className="font-heading text-sm text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+              <span className="text-xs text-muted block">Paid</span>
+              <span className="font-heading text-sm text-muted tabular-nums">
                 ₹{Number(entry.amount_paid).toLocaleString("en-IN")}
               </span>
             </div>
             <div className="px-4 py-3">
-              <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] block">Balance</span>
-              <span className="font-heading font-bold text-sm text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+              <span className="text-xs text-muted block">Balance</span>
+              <span className="font-heading font-bold text-sm text-ink tabular-nums">
                 ₹{Number(entry.balance_remaining).toLocaleString("en-IN")}
               </span>
             </div>
           </div>
 
-          <div className="px-4 sm:px-5 py-3 bg-[#FBFBF9] dark:bg-[#151515] border-t border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
+          <div className="px-4 sm:px-5 py-3 bg-subtle/70 border-t border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
             {entry.balance_remaining > 0 ? (
               <button
                 type="button"
                 onClick={() => setPaymentModalEntry(entry)}
-                className="flex-1 h-8 rounded-lg bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] hover:bg-[#27272A] dark:hover:bg-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 h-8 rounded-lg bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>Collect fee</span>
@@ -378,9 +378,9 @@ export function FeesView({
                     teacherName,
                   });
                 }}
-                className="flex-1 h-8 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 h-8 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <Receipt className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                <Receipt className="w-3.5 h-3.5 text-muted" />
                 <span>View receipt</span>
               </button>
             )}
@@ -390,7 +390,7 @@ export function FeesView({
                 href={waReminderLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-8 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-8 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
                 title="Send reminder on WhatsApp"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
@@ -409,33 +409,33 @@ export function FeesView({
       {/* Header toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl text-[#18181B] dark:text-[#EDEDED] font-bold tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl text-ink font-light tracking-tight">
             Fee Ledger
           </h1>
-          <p className="text-[#71717A] dark:text-[#A1A1AA] text-xs sm:text-sm pt-1">
+          <p className="text-muted text-xs sm:text-sm pt-1">
             Monthly billing cycles, payment collection, WhatsApp reminders, and receipts.
           </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.08] dark:border-white/[0.1] rounded-xl p-1 h-9">
+        <div className="flex items-center gap-1 bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-xl p-1 h-9">
           <button
             type="button"
             onClick={() => handleShiftMonth(-1)}
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
             title="Previous month"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-1.5 px-2 text-xs font-medium text-[#18181B] dark:text-[#EDEDED] tabular-nums">
-            <Calendar className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+          <div className="flex items-center gap-1.5 px-2 text-xs font-medium text-ink tabular-nums">
+            <Calendar className="w-3.5 h-3.5 text-muted" />
             <span>{formatMonthDisplay(selectedMonth)}</span>
           </div>
 
           <button
             type="button"
             onClick={() => handleShiftMonth(1)}
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
             title="Next month"
           >
             <ChevronRight className="w-4 h-4" />
@@ -445,7 +445,7 @@ export function FeesView({
             <button
               type="button"
               onClick={handleSetCurrentMonth}
-              className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-[#F4F4F0] dark:bg-[#242424] text-[#18181B] dark:text-[#EDEDED] hover:bg-[#EAEAE6] dark:hover:bg-[#303030] transition-colors cursor-pointer"
+              className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-subtle text-ink hover:bg-[#EAEAE6] dark:hover:bg-[#303030] transition-colors cursor-pointer"
             >
               Current
             </button>
@@ -454,7 +454,7 @@ export function FeesView({
       </div>
 
       {bulkSuccessBanner && (
-        <div className="p-4 rounded-2xl bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4 rounded-2xl bg-[#157046] dark:bg-[#28A76B] text-white flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-white/15 dark:bg-black/10 flex items-center justify-center">
               <Check className="w-4 h-4" />
@@ -476,40 +476,40 @@ export function FeesView({
         </div>
       )}
 
-      {/* Unified hairline financial summary strip */}
-      <section className="bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07]">
-        <div className="px-4 sm:px-5 py-4">
-          <div className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] truncate">
+      {/* Donezo financial summary cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="emerald-hero-card rounded-[20px] px-5 py-4 text-white shadow-md shadow-[#157046]/15">
+          <div className="text-xs font-medium text-white/85 truncate">
             Collected ({formatMonthDisplay(selectedMonth)})
           </div>
-          <div className="font-heading text-lg sm:text-2xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-1 tabular-nums truncate">
+          <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 tabular-nums truncate">
             ₹{Number(initialSummary.totalCollected || 0).toLocaleString("en-IN")}
           </div>
-          <div className="hidden sm:block text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5 tabular-nums">
+          <div className="text-xs text-emerald-100/85 mt-1 tabular-nums">
             {initialSummary.paidCount} of {initialSummary.totalStudents} students cleared
           </div>
         </div>
 
-        <div className="px-4 sm:px-5 py-4">
-          <div className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] px-5 py-4">
+          <div className="text-xs font-medium text-muted">
             Pending Dues
           </div>
-          <div className="font-heading text-lg sm:text-2xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-1 tabular-nums truncate">
+          <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-1.5 tabular-nums truncate">
             ₹{Number(initialSummary.totalPending || 0).toLocaleString("en-IN")}
           </div>
-          <div className="hidden sm:block text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5 tabular-nums">
+          <div className="text-xs text-[#157046] dark:text-[#63D699] mt-1 tabular-nums">
             {initialSummary.pendingCount + initialSummary.partiallyPaidCount} students with dues
           </div>
         </div>
 
-        <div className="px-4 sm:px-5 py-4">
-          <div className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
+        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] px-5 py-4">
+          <div className="text-xs font-medium text-muted">
             Total Billed
           </div>
-          <div className="font-heading text-lg sm:text-2xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-1 tabular-nums truncate">
+          <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-1.5 tabular-nums truncate">
             ₹{Number(initialSummary.totalBilled || 0).toLocaleString("en-IN")}
           </div>
-          <div className="hidden sm:block text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+          <div className="text-xs text-muted mt-1">
             Active batch enrollments
           </div>
         </div>
@@ -525,14 +525,14 @@ export function FeesView({
         />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 flex-wrap">
-          <div className="flex items-center p-1 rounded-xl bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.08] dark:border-white/[0.1] h-9 w-full sm:w-auto shrink-0">
+          <div className="flex items-center p-1 rounded-xl bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9 w-full sm:w-auto shrink-0">
             <button
               type="button"
               onClick={() => setFilterStatus("all")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "all"
-                  ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
               All ({initialEntries.length})
@@ -542,8 +542,8 @@ export function FeesView({
               onClick={() => setFilterStatus("pending")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "pending"
-                  ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Pending ({initialSummary.pendingCount})
@@ -553,8 +553,8 @@ export function FeesView({
               onClick={() => setFilterStatus("paid")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "paid"
-                  ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Paid ({initialSummary.paidCount})
@@ -565,8 +565,8 @@ export function FeesView({
                 onClick={() => setFilterStatus("partially_paid")}
                 className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                   filterStatus === "partially_paid"
-                    ? "bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] font-semibold"
-                    : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                    ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 Partial ({initialSummary.partiallyPaidCount})
@@ -589,15 +589,15 @@ export function FeesView({
       </div>
 
       {pendingFilteredEntries.length > 0 && (
-        <div className="flex items-center justify-between text-xs text-[#71717A] dark:text-[#A1A1AA] px-1">
+        <div className="flex items-center justify-between text-xs text-muted px-1">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleSelectAllPending}
-              className="inline-flex items-center gap-1.5 hover:text-[#18181B] dark:hover:text-[#EDEDED] font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 hover:text-ink font-medium cursor-pointer"
             >
               {allPendingSelected ? (
-                <CheckSquare className="w-3.5 h-3.5 text-[#18181B] dark:text-[#EDEDED]" />
+                <CheckSquare className="w-3.5 h-3.5 text-ink" />
               ) : (
                 <Square className="w-3.5 h-3.5" />
               )}
@@ -616,7 +616,7 @@ export function FeesView({
             <button
               type="button"
               onClick={clearSelection}
-              className="underline hover:text-[#18181B] dark:hover:text-[#EDEDED] cursor-pointer"
+              className="underline hover:text-ink cursor-pointer"
             >
               Clear selection
             </button>
@@ -627,15 +627,15 @@ export function FeesView({
       {isPending ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
           <div className="w-6 h-6 border-2 border-black/20 dark:border-white/20 border-t-black dark:border-t-white rounded-full animate-spin" />
-          <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">Loading fee cycle...</span>
+          <span className="text-xs text-muted">Loading fee cycle...</span>
         </div>
       ) : filteredEntries.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.07] dark:border-white/[0.08]">
-          <CreditCard className="w-7 h-7 text-[#71717A] dark:text-[#A1A1AA]" />
-          <h3 className="text-sm font-semibold text-[#18181B] dark:text-[#EDEDED]">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-3 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+          <CreditCard className="w-7 h-7 text-muted" />
+          <h3 className="text-sm font-light text-ink">
             No student fee records found
           </h3>
-          <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] max-w-sm">
+          <p className="text-xs text-muted max-w-sm">
             {searchQuery || selectedBatchId !== "all" || filterStatus !== "all"
               ? "No students match your active filters or search term."
               : "No active students are currently enrolled in batches for this billing cycle."}
@@ -651,11 +651,11 @@ export function FeesView({
           {/* Fee table (desktop) */}
           <div className="hidden lg:block">
             {viewMode === "table" ? (
-              <div className="bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl overflow-hidden">
+              <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-black/[0.06] dark:border-white/[0.07] bg-[#FBFBF9] dark:bg-[#151515] text-[#71717A] dark:text-[#A1A1AA] font-medium">
+                      <tr className="border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70 text-muted font-medium">
                         <th className="py-3 px-4 w-10 text-center">
                           <button
                             type="button"
@@ -665,13 +665,13 @@ export function FeesView({
                             className="inline-flex items-center justify-center cursor-pointer disabled:opacity-40"
                           >
                             {allPendingSelected ? (
-                              <CheckSquare className="w-4 h-4 text-[#18181B] dark:text-[#EDEDED]" />
+                              <CheckSquare className="w-4 h-4 text-ink" />
                             ) : isIndeterminate ? (
-                              <div className="w-4 h-4 rounded border border-black/40 dark:border-white/40 flex items-center justify-center">
-                                <div className="w-2 h-0.5 bg-[#18181B] dark:bg-[#EDEDED]" />
+                              <div className="w-4 h-4 rounded border border-[#157046]/50 dark:border-[#28A76B]/60 flex items-center justify-center">
+                                <div className="w-2 h-0.5 bg-[#157046] dark:bg-[#28A76B]" />
                               </div>
                             ) : (
-                              <Square className="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                              <Square className="w-4 h-4 text-muted" />
                             )}
                           </button>
                         </th>
@@ -703,8 +703,8 @@ export function FeesView({
                             key={entry.student_id}
                             className={`transition-colors ${
                               isSelected
-                                ? "bg-[#F4F4F0] dark:bg-white/[0.05]"
-                                : "hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025]"
+                                ? "bg-[#E7F5ED]/70 dark:bg-[#173626]/60"
+                                : "hover:bg-subtle/60"
                             }`}
                           >
                             <td className="py-3.5 px-4 text-center">
@@ -716,9 +716,9 @@ export function FeesView({
                                 className="inline-flex items-center justify-center cursor-pointer disabled:opacity-30"
                               >
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-[#18181B] dark:text-[#EDEDED]" />
+                                  <CheckSquare className="w-4 h-4 text-ink" />
                                 ) : (
-                                  <Square className="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                                  <Square className="w-4 h-4 text-muted" />
                                 )}
                               </button>
                             </td>
@@ -727,10 +727,10 @@ export function FeesView({
                               <div className="flex items-center gap-2.5">
                                 <StudentAvatar name={entry.student_name} size="sm" />
                                 <div className="flex flex-col">
-                                  <span className="font-semibold text-sm text-[#18181B] dark:text-[#EDEDED] capitalize">
+                                  <span className="font-semibold text-sm text-ink capitalize">
                                     {entry.student_name}
                                   </span>
-                                  <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                                  <span className="text-xs text-muted">
                                     {entry.grade || "Student"}
                                     {entry.parent_name ? ` · ${entry.parent_name}` : ""}
                                   </span>
@@ -744,7 +744,7 @@ export function FeesView({
                                   entry.enrolled_batches.map((b) => (
                                     <span
                                       key={b.batch_id}
-                                      className="px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED]"
+                                      className="px-2 py-0.5 rounded-md bg-subtle text-xs font-medium text-ink"
                                     >
                                       {b.batch_name}
                                     </span>
@@ -755,21 +755,21 @@ export function FeesView({
                               </div>
                             </td>
 
-                            <td className="py-3.5 px-4 text-right font-medium text-sm text-[#18181B] dark:text-[#EDEDED] tabular-nums">
+                            <td className="py-3.5 px-4 text-right font-medium text-sm text-ink tabular-nums">
                               ₹{Number(entry.amount_due - entry.discount).toLocaleString("en-IN")}
                             </td>
 
-                            <td className="py-3.5 px-4 text-right text-sm text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                            <td className="py-3.5 px-4 text-right text-sm text-muted tabular-nums">
                               ₹{Number(entry.amount_paid).toLocaleString("en-IN")}
                             </td>
 
                             <td className="py-3.5 px-4 text-right font-semibold text-sm tabular-nums">
                               {entry.balance_remaining > 0 ? (
-                                <span className="text-[#18181B] dark:text-[#EDEDED]">
+                                <span className="text-ink">
                                   ₹{Number(entry.balance_remaining).toLocaleString("en-IN")}
                                 </span>
                               ) : (
-                                <span className="text-[#71717A] dark:text-[#A1A1AA]">₹0</span>
+                                <span className="text-muted">₹0</span>
                               )}
                             </td>
 
@@ -783,7 +783,7 @@ export function FeesView({
                                   <button
                                     type="button"
                                     onClick={() => setPaymentModalEntry(entry)}
-                                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#18181B] hover:text-white dark:hover:bg-[#EDEDED] dark:hover:text-[#121212] text-[#18181B] dark:text-[#EDEDED] text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
+                                    className="h-7 px-3 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-[#157046] hover:text-white dark:hover:bg-[#28A76B] text-ink text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
                                   >
                                     <CreditCard className="w-3 h-3" />
                                     <span>Collect</span>
@@ -804,9 +804,9 @@ export function FeesView({
                                         teacherName,
                                       });
                                     }}
-                                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
+                                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
                                   >
-                                    <Receipt className="w-3 h-3 text-[#71717A] dark:text-[#A1A1AA]" />
+                                    <Receipt className="w-3 h-3 text-muted" />
                                     <span>Receipt</span>
                                   </button>
                                 )}
@@ -816,7 +816,7 @@ export function FeesView({
                                     href={waReminderLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-7 px-2 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
+                                    className="h-7 px-2 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
                                     title="Send reminder on WhatsApp"
                                   >
                                     <MessageCircle className="w-3 h-3" />
@@ -844,7 +844,7 @@ export function FeesView({
       {/* Bulk action bar */}
       {selectedStudentIds.size > 0 && (
         <div className="fixed bottom-20 md:bottom-6 inset-x-0 mx-auto max-w-xl z-40 px-3 sm:px-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
-          <div className="bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] rounded-2xl shadow-2xl p-2.5 px-3.5 sm:p-3 sm:px-5 flex items-center justify-between gap-3 border border-white/10 dark:border-black/10">
+          <div className="bg-[#157046] dark:bg-[#28A76B] text-white rounded-2xl shadow-2xl p-2.5 px-3.5 sm:p-3 sm:px-5 flex items-center justify-between gap-3 border border-white/10 dark:border-black/10">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-white/15 dark:bg-black/10 hidden sm:flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4" />
@@ -871,7 +871,7 @@ export function FeesView({
                 type="button"
                 onClick={() => setIsBulkModalOpen(true)}
                 disabled={totalSelectedDue <= 0}
-                className="h-8 px-3.5 sm:px-4 rounded-xl bg-white dark:bg-[#18181B] text-[#18181B] dark:text-white text-xs font-semibold hover:bg-[#F4F4F0] dark:hover:bg-[#27272A] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 whitespace-nowrap tabular-nums"
+                className="h-8 px-4 rounded-full bg-white text-[#115E3A] text-xs font-semibold hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 whitespace-nowrap tabular-nums"
               >
                 <CreditCard className="w-3.5 h-3.5 shrink-0" />
                 <span className="sm:hidden">Collect all</span>

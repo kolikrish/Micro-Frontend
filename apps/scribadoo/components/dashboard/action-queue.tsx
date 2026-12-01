@@ -55,29 +55,27 @@ export function ActionQueue({
   };
 
   return (
-    <section className="bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl overflow-hidden">
+    <section className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden">
       <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
-        <div className="flex items-baseline gap-2.5">
-          <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#EDEDED]">
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-base font-heading font-light text-ink">
             Action Needed
           </h2>
           {totalActionItems > 0 && (
-            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+            <span className="px-2 py-0.5 rounded-full bg-[#E7F5ED] dark:bg-[#173626] text-[#157046] dark:text-[#63D699] text-xs font-semibold tabular-nums">
               {totalActionItems} {totalActionItems === 1 ? "item" : "items"}
             </span>
           )}
         </div>
-        <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-          Follow-ups
-        </span>
+        <span className="text-xs text-muted">Follow-ups & Alerts</span>
       </div>
 
       {totalActionItems === 0 ? (
         <div className="px-5 py-8 text-center">
-          <p className="text-xs font-medium text-[#18181B] dark:text-[#EDEDED]">
+          <p className="text-xs font-semibold text-[#157046] dark:text-[#63D699]">
             All caught up
           </p>
-          <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] mt-1">
+          <p className="text-xs text-muted mt-1">
             No pending roll calls, consecutive absences, or overdue notices.
           </p>
         </div>
@@ -86,15 +84,15 @@ export function ActionQueue({
           {unrecordedBatches.map((batch) => (
             <div
               key={`batch-${batch.id}`}
-              className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors"
+              className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-subtle/50 transition-colors"
             >
               <div className="min-w-0 flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] dark:bg-[#EDEDED] mt-1.5 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#157046] dark:bg-[#28A76B] mt-1.5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#18181B] dark:text-[#EDEDED] truncate">
+                  <div className="text-sm font-medium text-ink truncate">
                     Roll call pending for {batch.name}
                   </div>
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5 tabular-nums">
+                  <div className="text-xs text-muted mt-0.5 tabular-nums">
                     Scheduled today · {batch.studentCount} students
                   </div>
                 </div>
@@ -103,13 +101,13 @@ export function ActionQueue({
               <div className="flex items-center gap-2 shrink-0 pl-4 sm:pl-0">
                 <button
                   onClick={() => onMarkAllPresent(batch.id)}
-                  className="h-8 px-3 rounded-lg bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98]"
+                  className="h-8 px-3.5 rounded-full bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98]"
                 >
                   Mark all present
                 </button>
                 <Link
                   href={`/attendance?batchId=${batch.id}`}
-                  className="h-8 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] inline-flex items-center gap-1 transition-colors"
+                  className="h-8 px-3 rounded-full border border-black/[0.08] dark:border-white/[0.1] hover:bg-subtle text-xs font-medium text-ink inline-flex items-center gap-1 transition-colors"
                 >
                   <span>Edit</span>
                   <ArrowRight className="w-3 h-3" />
@@ -121,15 +119,15 @@ export function ActionQueue({
           {consecutiveAbsences.map((student) => (
             <div
               key={`absence-${student.studentId}`}
-              className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors"
+              className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-subtle/50 transition-colors"
             >
               <div className="min-w-0 flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#71717A] dark:bg-[#A1A1AA] mt-1.5 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#D97706] dark:bg-[#FBBF24] mt-1.5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#18181B] dark:text-[#EDEDED] truncate">
+                  <div className="text-sm font-medium text-ink truncate">
                     {student.studentName} missed {student.consecutiveAbsences} classes in a row
                   </div>
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA] truncate mt-0.5">
+                  <div className="text-xs text-muted truncate mt-0.5">
                     {student.batchName} · {student.parentName || "Parent"}
                   </div>
                 </div>
@@ -137,29 +135,29 @@ export function ActionQueue({
 
               <button
                 onClick={() => handleWhatsAppAbsenceInquiry(student)}
-                className="h-8 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.1] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 active:scale-[0.98] cursor-pointer self-start sm:self-auto ml-4 sm:ml-0"
+                className="h-8 px-3.5 rounded-full border border-black/[0.08] dark:border-white/[0.1] hover:bg-subtle text-xs font-medium text-ink inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 active:scale-[0.98] cursor-pointer self-start sm:self-auto ml-4 sm:ml-0"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                <MessageCircle className="w-3.5 h-3.5 text-[#157046] dark:text-[#63D699]" />
                 <span>Message parent</span>
               </button>
             </div>
           ))}
 
           {overdueSummary && (
-            <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F9F9F7] dark:hover:bg-white/[0.025] transition-colors">
+            <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-subtle/50 transition-colors">
               <div className="min-w-0 flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-1.5 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#DC2626] dark:bg-[#F87171] mt-1.5 shrink-0" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-[#18181B] dark:text-[#EDEDED]">
+                    <span className="text-sm font-medium text-ink">
                       {overdueSummary.overdueCount} students overdue for{" "}
                       {formatMonthLabel(overdueSummary.month)}
                     </span>
-                    <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                    <span className="text-xs font-mono text-muted tabular-nums">
                       · {overdueSummary.daysOverdue}d past due
                     </span>
                   </div>
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA] mt-0.5 tabular-nums">
+                  <div className="text-xs text-muted mt-0.5 tabular-nums">
                     ₹{overdueSummary.totalPendingAmount.toLocaleString("en-IN")} pending across active batches
                   </div>
                 </div>
@@ -167,7 +165,7 @@ export function ActionQueue({
 
               <button
                 onClick={onOpenBroadcastFeeReminder}
-                className="w-full sm:w-auto h-8 px-3 rounded-lg bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] shrink-0 cursor-pointer"
+                className="w-full sm:w-auto h-8 px-3.5 rounded-full bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] shrink-0 cursor-pointer"
                 title="Broadcast fee reminder to parents via WhatsApp"
               >
                 <Megaphone className="w-3.5 h-3.5" />

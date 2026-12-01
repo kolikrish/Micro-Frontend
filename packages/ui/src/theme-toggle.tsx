@@ -4,7 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string } = {}) {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -40,14 +40,14 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="w-9 h-9 rounded-xl text-[#71717A] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#EDEDED] bg-[#FFFFFF] dark:bg-[#1C1C1C] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+      className={`w-9 h-9 rounded-xl text-[#71717A] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#EDEDED] bg-[#FFFFFF] dark:bg-[#1C1C1C] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer flex items-center justify-center shrink-0 ${className}`}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-label="Toggle theme"
     >
       {isDark ? (
-        <Sun className="w-4 h-4 text-[#EDEDED]" />
+        <Sun className="w-4 h-4 text-current" />
       ) : (
-        <Moon className="w-4 h-4 text-[#18181B]" />
+        <Moon className="w-4 h-4 text-current" />
       )}
     </button>
   );

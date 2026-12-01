@@ -187,21 +187,21 @@ export function StudentModal({
     >
       <div
         ref={modalRef}
-        className="w-full max-w-lg bg-[#FFFFFF] dark:bg-[#191919] rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
         <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h2 className="font-heading text-lg text-[#18181B] dark:text-[#EDEDED] font-bold tracking-tight">
+            <h2 className="font-heading text-lg text-ink font-light tracking-tight">
               {isEditing ? "Edit student" : "Add student"}
             </h2>
-            <p className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <p className="text-xs text-muted">
               Manage contact details, batch enrollments, and custom rates.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -216,7 +216,7 @@ export function StudentModal({
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="studentName" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <label htmlFor="studentName" className="text-xs font-semibold text-ink">
                 Student full name
               </label>
               <input
@@ -226,13 +226,13 @@ export function StudentModal({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Aryan Patel"
-                className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="studentGrade" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="studentGrade" className="text-xs font-semibold text-ink">
                   Class / Grade
                 </label>
                 <input
@@ -241,12 +241,12 @@ export function StudentModal({
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
                   placeholder="e.g. Class 10"
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="joinedDate" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="joinedDate" className="text-xs font-semibold text-ink">
                   Enrollment date
                 </label>
                 <input
@@ -255,14 +255,14 @@ export function StudentModal({
                   required
                   value={joinedDate}
                   onChange={(e) => setJoinedDate(e.target.value)}
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="parentName" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="parentName" className="text-xs font-semibold text-ink">
                   Parent name
                 </label>
                 <input
@@ -271,12 +271,12 @@ export function StudentModal({
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder="e.g. Sanjay Patel"
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="parentPhone" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+                <label htmlFor="parentPhone" className="text-xs font-semibold text-ink">
                   Parent WhatsApp number
                 </label>
                 <input
@@ -286,21 +286,21 @@ export function StudentModal({
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder="e.g. 9876543210"
-                  className="w-full h-10 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors tabular-nums"
+                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors tabular-nums"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
+              <span className="text-xs font-semibold text-ink">
                 Batch enrollments
               </span>
               {availableBatches.length === 0 ? (
-                <p className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                <p className="text-xs text-muted">
                   No batches created yet. Create a batch first from the Batches page.
                 </p>
               ) : (
-                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.1] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden bg-[#FBFBF9] dark:bg-[#141414]">
+                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.1] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden bg-subtle/70">
                   {availableBatches.map((batch) => {
                     const state = enrollmentsState[batch.id] || {
                       selected: false,
@@ -310,7 +310,7 @@ export function StudentModal({
                       <div
                         key={batch.id}
                         className={`px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
-                          state.selected ? "bg-[#FFFFFF] dark:bg-[#191919]" : ""
+                          state.selected ? "bg-surface" : ""
                         }`}
                       >
                         <label className="flex items-center gap-3 cursor-pointer select-none min-w-0">
@@ -318,13 +318,13 @@ export function StudentModal({
                             type="checkbox"
                             checked={state.selected}
                             onChange={() => toggleBatch(batch.id)}
-                            className="w-4 h-4 rounded accent-[#18181B] dark:accent-[#EDEDED] cursor-pointer shrink-0"
+                            className="w-4 h-4 rounded accent-[#157046] dark:accent-[#28A76B] cursor-pointer shrink-0"
                           />
                           <div className="flex flex-col min-w-0">
-                            <span className="text-sm font-medium text-[#18181B] dark:text-[#EDEDED] truncate">
+                            <span className="text-sm font-medium text-ink truncate">
                               {batch.name}
                             </span>
-                            <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+                            <span className="text-xs text-muted tabular-nums">
                               Standard ₹{batch.default_monthly_fee}/mo
                             </span>
                           </div>
@@ -332,7 +332,7 @@ export function StudentModal({
 
                         {state.selected && (
                           <div className="flex items-center gap-2 pl-7 sm:pl-0 shrink-0">
-                            <label className="text-xs text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">
+                            <label className="text-xs text-muted whitespace-nowrap">
                               Custom fee
                             </label>
                             <div className="relative">
@@ -348,7 +348,7 @@ export function StudentModal({
                                 onChange={(e) =>
                                   handleCustomFeeChange(batch.id, e.target.value)
                                 }
-                                className="w-24 h-8 bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-xs font-medium tabular-nums pl-6 pr-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.12] focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+                                className="w-24 h-8 bg-subtle/70 text-ink text-xs font-medium tabular-nums pl-6 pr-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.12] focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
                               />
                             </div>
                           </div>
@@ -361,8 +361,8 @@ export function StudentModal({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="studentNotes" className="text-xs font-semibold text-[#18181B] dark:text-[#EDEDED]">
-                Teacher notes <span className="font-normal text-[#71717A] dark:text-[#A1A1AA]">(optional)</span>
+              <label htmlFor="studentNotes" className="text-xs font-semibold text-ink">
+                Teacher notes <span className="font-normal text-muted">(optional)</span>
               </label>
               <textarea
                 id="studentNotes"
@@ -370,7 +370,7 @@ export function StudentModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Sibling discount applied, prefers evening slot"
-                className="w-full bg-[#FBFBF9] dark:bg-[#141414] text-[#18181B] dark:text-[#EDEDED] text-sm py-2.5 px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] resize-none transition-colors"
+                className="w-full bg-subtle/70 text-ink text-sm py-2.5 px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] resize-none transition-colors"
               />
             </div>
           </div>
@@ -390,7 +390,7 @@ export function StudentModal({
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(false)}
-                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -412,14 +412,14 @@ export function StudentModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED] px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FFFFFF] dark:bg-[#191919] hover:bg-[#F4F4F0] dark:hover:bg-[#242424] transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex-1 sm:flex-initial h-9 bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-white text-white dark:text-[#121212] text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-initial h-9 bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : isEditing ? "Save changes" : "Add student"}
               </button>

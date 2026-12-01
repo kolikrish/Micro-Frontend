@@ -25,13 +25,16 @@ interface AttendanceAnalyticsCardProps {
 type TimeRangeOption = "7d" | "14d" | "30d";
 type ChartTypeOption = "bar" | "area";
 
+const BAR_GREENS_LIGHT = ["#157046", "#2BA368", "#5EC792", "#0E4C2F"];
+const BAR_GREENS_DARK = ["#229860", "#38BA7A", "#68D89E", "#156E44"];
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function CustomChartTooltip({ active, payload }: any) {
   if (!active || !payload || !payload.length) return null;
   const data = payload[0].payload;
   if (!data.hasSession) {
     return (
-      <div className="px-3 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] text-xs pointer-events-none shadow-lg">
+      <div className="px-3 py-2 rounded-xl border border-emerald-900/20 bg-[#0D291C] text-white text-xs pointer-events-none shadow-lg">
         <div className="font-semibold">{data.fullDate}</div>
         <div className="opacity-75 mt-0.5">No class scheduled or recorded</div>
       </div>
@@ -39,15 +42,15 @@ function CustomChartTooltip({ active, payload }: any) {
   }
 
   return (
-    <div className="p-3 rounded-xl border border-black/10 dark:border-white/10 bg-[#18181B] dark:bg-[#EDEDED] text-white dark:text-[#121212] text-xs pointer-events-none space-y-1 shadow-lg">
+    <div className="p-3 rounded-xl border border-emerald-900/20 bg-[#0D291C] text-white text-xs pointer-events-none space-y-1 shadow-lg">
       <div className="flex items-center justify-between gap-4 font-semibold">
         <span>{data.fullDate}</span>
-        <span className="tabular-nums px-1.5 py-0.5 rounded bg-white/10 dark:bg-black/10">
+        <span className="tabular-nums px-2 py-0.5 rounded-full bg-[#198250] text-white">
           {data.rate}% turnout
         </span>
       </div>
       <div className="opacity-80">{data.batchName}</div>
-      <div className="opacity-90 tabular-nums pt-1 border-t border-white/10 dark:border-black/10 flex items-center gap-2">
+      <div className="opacity-90 tabular-nums pt-1 border-t border-white/10 flex items-center gap-2">
         <span>{data.present} present</span>
         <span>·</span>
         <span>{data.absent} absent</span>
@@ -68,8 +71,8 @@ export function AttendanceAnalyticsCard({
 }: AttendanceAnalyticsCardProps) {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [range, setRange] = useState<TimeRangeOption>("14d");
-  const [chartType, setChartType] = useState<ChartTypeOption>("area");
+  const [range, setRange] = useState<TimeRangeOption>("7d");
+  const [chartType, setChartType] = useState<ChartTypeOption>("bar");
   const [selectedBatchId, setSelectedBatchId] = useState<string>("all");
 
   useEffect(() => {
@@ -93,8 +96,10 @@ export function AttendanceAnalyticsCard({
       d.setDate(d.getDate() - i);
       const dateStr = d.toISOString().split("T")[0];
       const dayNum = d.getDate();
+      const weekdayLetter = d.toLocaleDateString("en-IN", { weekday: "narrow" });
       const monthShort = d.toLocaleDateString("en-IN", { month: "short" });
       const formattedDate = i === 0 ? "Today" : `${dayNum} ${monthShort}`;
+      const shortTick = range === "7d" ? (i === 0 ? "Today" : weekdayLetter) : i === 0 ? "Today" : `${dayNum}`;
       const fullDate = d.toLocaleDateString("en-IN", {
         weekday: "short",
         day: "numeric",
@@ -123,6 +128,7 @@ export function AttendanceAnalyticsCard({
         result.push({
           date: dateStr,
           formattedDate,
+          shortTick,
           fullDate,
           hasSession: true,
           present: totalPresent,
@@ -131,7 +137,7 @@ export function AttendanceAnalyticsCard({
           holiday: totalHoliday,
           total: totalActive,
           rate,
-          barRate: rate,
+          barRate: Math.max(rate, 16),
           batchName: batchNames,
           isToday: i === 0,
         });
@@ -139,6 +145,7 @@ export function AttendanceAnalyticsCard({
         result.push({
           date: dateStr,
           formattedDate,
+          shortTick,
           fullDate,
           hasSession: false,
           present: 0,
@@ -147,7 +154,7 @@ export function AttendanceAnalyticsCard({
           holiday: 0,
           total: 0,
           rate: null as number | null,
-          barRate: 2,
+          barRate: 58,
           batchName: "",
           isToday: i === 0,
         });
@@ -185,69 +192,69 @@ export function AttendanceAnalyticsCard({
         <text
           x={0}
           y={0}
-          dy={12}
+          dy={14}
           textAnchor="middle"
-          fontSize={10}
-          fontWeight={isToday ? 600 : 400}
+          fontSize={11}
+          fontWeight={isToday ? 700 : 500}
           fill={
             isToday
               ? isDark
-                ? "#EDEDED"
-                : "#18181B"
+                ? "#63D699"
+                : "#157046"
               : isDark
-              ? "#8E8E93"
-              : "#71717A"
+              ? "#8EA296"
+              : "#637369"
           }
         >
-          {isToday ? "Today" : item.formattedDate.split(" ")[0]}
+          {item.shortTick}
         </text>
       </g>
     );
   };
 
   return (
-    <section className="bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <section className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden flex flex-col justify-between h-full">
+      <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div className="flex items-baseline gap-2.5">
-          <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#EDEDED]">
-            Attendance Trends
+          <h2 className="text-base font-heading font-light text-ink">
+            Attendance Analytics
           </h2>
-          <span className="text-xs text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
-            Last {range === "7d" ? "7 days" : range === "14d" ? "14 days" : "30 days"}
+          <span className="text-xs text-muted tabular-nums">
+            {summary.sessionCount > 0 ? `${summary.avgRate}% avg` : "No logs"}
           </span>
         </div>
 
-        <div className="flex items-center justify-between lg:justify-end gap-2 w-full lg:w-auto overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-0 flex-1 lg:flex-initial">
-            <div className="flex items-center p-0.5 rounded-lg bg-[#F4F4F0] dark:bg-[#242424] border border-black/[0.06] dark:border-white/[0.08] shrink-0">
-              <button
-                onClick={() => setChartType("area")}
-                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-                  chartType === "area"
-                    ? "bg-[#FFFFFF] dark:bg-[#191919] text-[#18181B] dark:text-[#EDEDED]"
-                    : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
-                }`}
-                title="Line Chart"
-              >
-                <LineChartIcon className="w-3.5 h-3.5" />
-              </button>
+        <div className="flex items-center justify-between xl:justify-end gap-2 w-full xl:w-auto overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1.5 min-w-0 flex-1 xl:flex-initial">
+            <div className="flex items-center p-0.5 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] shrink-0">
               <button
                 onClick={() => setChartType("bar")}
-                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                   chartType === "bar"
-                    ? "bg-[#FFFFFF] dark:bg-[#191919] text-[#18181B] dark:text-[#EDEDED]"
-                    : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
+                    : "text-muted hover:text-ink"
                 }`}
-                title="Bar Chart"
+                title="Capsule Bar Chart"
               >
                 <BarChart2 className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => setChartType("area")}
+                className={`p-1.5 rounded-full transition-colors cursor-pointer ${
+                  chartType === "area"
+                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
+                    : "text-muted hover:text-ink"
+                }`}
+                title="Trend Line Chart"
+              >
+                <LineChartIcon className="w-3.5 h-3.5" />
               </button>
             </div>
 
             <select
               value={selectedBatchId}
               onChange={(e) => setSelectedBatchId(e.target.value)}
-              className="h-8 px-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#191919] border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium text-[#18181B] dark:text-[#EDEDED] focus:outline-none min-w-0 flex-1 lg:w-auto truncate cursor-pointer"
+              className="h-8 px-3 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] text-xs font-medium text-ink focus:outline-none min-w-0 flex-1 xl:w-auto truncate cursor-pointer"
             >
               <option value="all">All Batches</option>
               {allBatches.map((b) => (
@@ -258,7 +265,7 @@ export function AttendanceAnalyticsCard({
             </select>
           </div>
 
-          <div className="flex items-center p-0.5 rounded-lg bg-[#F4F4F0] dark:bg-[#242424] border border-black/[0.06] dark:border-white/[0.08] shrink-0">
+          <div className="flex items-center p-0.5 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] shrink-0">
             {(
               [
                 { id: "7d", label: "7D" },
@@ -269,10 +276,10 @@ export function AttendanceAnalyticsCard({
               <button
                 key={opt.id}
                 onClick={() => setRange(opt.id)}
-                className={`h-7 px-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`h-7 px-2.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   range === opt.id
-                    ? "bg-[#FFFFFF] dark:bg-[#191919] text-[#18181B] dark:text-[#EDEDED] font-semibold"
-                    : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#EDEDED]"
+                    ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 {opt.label}
@@ -282,53 +289,71 @@ export function AttendanceAnalyticsCard({
         </div>
       </div>
 
-      {/* Inline hairline metric strip — zero card-in-card borders */}
+      {/* Inline summary metrics */}
       <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07]">
-        <div className="px-5 py-3.5">
-          <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-            Avg Turnout
-          </div>
-          <div className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-0.5 tabular-nums">
+        <div className="px-5 py-3">
+          <div className="text-[11px] text-muted">Avg Turnout</div>
+          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums">
             {summary.sessionCount > 0 ? `${summary.avgRate}%` : "—"}
           </div>
         </div>
 
-        <div className="px-5 py-3.5">
-          <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-            Classes Held
-          </div>
-          <div className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-0.5 tabular-nums">
+        <div className="px-5 py-3">
+          <div className="text-[11px] text-muted">Classes Held</div>
+          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums">
             {summary.sessionCount}
           </div>
         </div>
 
-        <div className="px-5 py-3.5">
-          <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-            Peak Turnout
-          </div>
-          <div className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#18181B] dark:text-[#EDEDED] mt-0.5 tabular-nums truncate">
+        <div className="px-5 py-3">
+          <div className="text-[11px] text-muted">Peak Turnout</div>
+          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums truncate">
             {summary.peakPresent}{" "}
-            <span className="text-xs font-normal font-sans text-[#71717A] dark:text-[#A1A1AA]">
+            <span className="text-xs font-normal font-sans text-muted">
               students
             </span>
           </div>
         </div>
       </div>
 
-      <div className="px-4 sm:px-5 py-5">
+      <div className="px-4 sm:px-5 pt-5 pb-4">
         <div className="h-52 w-full">
           {mounted ? (
             <ResponsiveContainer width="100%" height="100%">
               {chartType === "bar" ? (
                 <BarChart
                   data={chartData}
-                  barCategoryGap="22%"
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  barCategoryGap={range === "7d" ? "20%" : "22%"}
+                  margin={{ top: 10, right: 6, left: -20, bottom: 4 }}
                 >
+                  <defs>
+                    <pattern
+                      id="barDiagonalHatch"
+                      width="8"
+                      height="8"
+                      patternTransform="rotate(45 0 0)"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <rect
+                        width="8"
+                        height="8"
+                        fill={isDark ? "#18231D" : "#F3F5F4"}
+                      />
+                      <line
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="8"
+                        stroke={isDark ? "#33483C" : "#B9C5BD"}
+                        strokeWidth="3"
+                      />
+                    </pattern>
+                  </defs>
+
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke={isDark ? "#262626" : "#EEEEEC"}
+                    stroke={isDark ? "#1F2E26" : "#EAEFEA"}
                   />
                   <XAxis
                     dataKey="formattedDate"
@@ -344,29 +369,31 @@ export function AttendanceAnalyticsCard({
                     axisLine={false}
                     tick={{
                       fontSize: 10,
-                      fill: isDark ? "#8E8E93" : "#71717A",
+                      fill: isDark ? "#8EA296" : "#637369",
                     }}
                     tickFormatter={(v) => `${v}%`}
                   />
                   <Tooltip
                     content={<CustomChartTooltip />}
-                    cursor={{ fill: isDark ? "#26262650" : "#F4F4F080" }}
+                    cursor={{ fill: isDark ? "#1B282150" : "#E7F5ED60" }}
                   />
                   <Bar
                     dataKey="barRate"
-                    radius={[5, 5, 0, 0]}
+                    radius={[16, 16, 16, 16]}
+                    maxBarSize={38}
                     isAnimationActive={true}
                     animationDuration={600}
                     animationEasing="ease-out"
                   >
                     {chartData.map((entry, index) => {
+                      const palette = isDark ? BAR_GREENS_DARK : BAR_GREENS_LIGHT;
                       const fillColor = !entry.hasSession
+                        ? "url(#barDiagonalHatch)"
+                        : entry.isToday
                         ? isDark
-                          ? "#262626"
-                          : "#EAEAE6"
-                        : isDark
-                        ? "#EDEDED"
-                        : "#18181B";
+                          ? "#28A76B"
+                          : "#0E4C2F"
+                        : palette[index % palette.length];
 
                       return <Cell key={`cell-${index}`} fill={fillColor} />;
                     })}
@@ -375,18 +402,18 @@ export function AttendanceAnalyticsCard({
               ) : (
                 <AreaChart
                   data={chartData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  margin={{ top: 10, right: 6, left: -20, bottom: 4 }}
                 >
                   <defs>
-                    <linearGradient id="turnoutFade" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient id="emeraldTurnoutFade" x1="0" y1="0" x2="0" y2="1">
                       <stop
                         offset="0%"
-                        stopColor={isDark ? "#EDEDED" : "#18181B"}
-                        stopOpacity={0.14}
+                        stopColor={isDark ? "#28A76B" : "#157046"}
+                        stopOpacity={0.28}
                       />
                       <stop
                         offset="100%"
-                        stopColor={isDark ? "#EDEDED" : "#18181B"}
+                        stopColor={isDark ? "#28A76B" : "#157046"}
                         stopOpacity={0}
                       />
                     </linearGradient>
@@ -394,7 +421,7 @@ export function AttendanceAnalyticsCard({
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke={isDark ? "#262626" : "#EEEEEC"}
+                    stroke={isDark ? "#1F2E26" : "#EAEFEA"}
                   />
                   <XAxis
                     dataKey="formattedDate"
@@ -410,7 +437,7 @@ export function AttendanceAnalyticsCard({
                     axisLine={false}
                     tick={{
                       fontSize: 10,
-                      fill: isDark ? "#8E8E93" : "#71717A",
+                      fill: isDark ? "#8EA296" : "#637369",
                     }}
                     tickFormatter={(v) => `${v}%`}
                   />
@@ -419,20 +446,20 @@ export function AttendanceAnalyticsCard({
                     type="monotone"
                     dataKey="rate"
                     connectNulls={true}
-                    stroke={isDark ? "#EDEDED" : "#18181B"}
-                    strokeWidth={2}
+                    stroke={isDark ? "#4AD28E" : "#157046"}
+                    strokeWidth={2.5}
                     fillOpacity={1}
-                    fill="url(#turnoutFade)"
+                    fill="url(#emeraldTurnoutFade)"
                     dot={{
-                      r: 3,
-                      strokeWidth: 1.5,
-                      fill: isDark ? "#191919" : "#FFFFFF",
-                      stroke: isDark ? "#EDEDED" : "#18181B",
+                      r: 3.5,
+                      strokeWidth: 2,
+                      fill: isDark ? "#131C17" : "#FFFFFF",
+                      stroke: isDark ? "#4AD28E" : "#157046",
                     }}
                     activeDot={{
-                      r: 4.5,
+                      r: 5,
                       strokeWidth: 0,
-                      fill: isDark ? "#EDEDED" : "#18181B",
+                      fill: isDark ? "#63D699" : "#157046",
                     }}
                     isAnimationActive={true}
                     animationDuration={650}
@@ -442,7 +469,7 @@ export function AttendanceAnalyticsCard({
               )}
             </ResponsiveContainer>
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <div className="w-full h-full flex items-center justify-center text-xs text-muted">
               Loading chart...
             </div>
           )}

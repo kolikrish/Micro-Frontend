@@ -42,7 +42,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistSans.variable}`}
     >
-      <body className="min-h-screen flex flex-col font-sans bg-[#FBFBF9] dark:bg-[#121212] text-[#18181B] dark:text-[#EDEDED] antialiased">
+      <body className="min-h-screen flex flex-col font-sans bg-page text-ink antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
